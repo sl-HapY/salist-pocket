@@ -4,7 +4,7 @@
    ============================================================ */
 
 const DOWNLOADS = {
-  litert_int8: "", // Salist-Pocket-vl-int8.litertlm
+  litert_int8: "https://huggingface.co/sl-hapy/Salist-Pocket-2B-litert-lm/resolve/main/Salist-Pocket-vl-int8.litertlm?download=true", // Salist-Pocket-vl-int8.litertlm
   q4_k_m: "",  // Salist-Pocket-Q4_K_M.gguf
   q5_k_m: "",  // Salist-Pocket-Q5_K_M.gguf
   q6_k: "",    // Salist-Pocket-Q6_K.gguf
