@@ -1,0 +1,50 @@
+{"id": "if_01", "prompt": "فقط یک آبجکت JSON با کلیدهای `city` و `country` برای پایتخت ایران بنویس؛ هیچ متن اضافه‌ای ننویس.", "check_type": "json_keys", "expected": {"keys": ["city", "country"], "no_extra": true}}
+{"id": "if_02", "prompt": "یک آرایه JSON شامل دقیقاً ۴ نام میوه به فارسی برگردان.", "check_type": "json_list_len", "expected": {"len": 4}}
+{"id": "if_03", "prompt": "مشخصات کتاب «شاهنامه» را فقط در قالب JSON با کلیدهای `title`، `author` و `language` بنویس.", "check_type": "json_keys", "expected": {"keys": ["title", "author", "language"], "no_extra": true}}
+{"id": "if_04", "prompt": "فقط یک شیء JSON با کلیدهای `sum` و `product` برای دو عدد ۷ و ۸ برگردان.", "check_type": "json_keys_vals", "expected": {"exact": {"sum": 15, "product": 56}}}
+{"id": "if_05", "prompt": "سه شهر بزرگ ایران را در قالب یک لیست YAML با کلید `cities` بنویس.", "check_type": "contains_all", "expected": {"items": ["cities:", "- "]}}
+{"id": "if_06", "prompt": "اطلاعات فصل بهار را در یک جدول مارک‌داون با ستون‌های «ماه» و «ویژگی» بنویس.", "check_type": "markdown_table", "expected": {"min_rows": 3}}
+{"id": "if_07", "prompt": "فقط یک آبجکت JSON با کلید `is_prime` (مقدار بولی) برای عدد ۱۷ برگردان.", "check_type": "json_keys_vals", "expected": {"exact": {"is_prime": true}}}
+{"id": "if_08", "prompt": "پنج رنگ اصلی و فرعی را در قالب آرایه JSON بنویس که هر عضو فقط یک کلمه باشد.", "check_type": "json_list_len", "expected": {"len": 5}}
+{"id": "if_09", "prompt": "فقط کد JSON معتبر برای یک کاربر با فیلدهای `name`، `age` (عدد) و `active` (بولی) بنویس.", "check_type": "json_keys", "expected": {"keys": ["name", "age", "active"], "no_extra": false}}
+{"id": "if_10", "prompt": "معنی کلمه «امید» را در قالب XML با تگ `<meaning>...</meaning>` بنویس.", "check_type": "regex", "expected": {"pattern": "<meaning>.+?</meaning>"}}
+{"id": "if_11", "prompt": "دقیقاً ۳ مزیت ورزش کردن را با بولت (`- `) و در ۳ خط بنویس.", "check_type": "bullet_count", "expected": {"count": 3}}
+{"id": "if_12", "prompt": "دقیقاً ۵ نکته برای خواب بهتر بنویس و هر مورد را با شماره (`1.` تا `5.`) شروع کن.", "check_type": "numbered_count", "expected": {"count": 5}}
+{"id": "if_13", "prompt": "درباره‌ی اهمیت درخت‌کاری دقیقاً در ۲ پاراگراف مجزا بنویس (با یک خط خالی بین آن‌ها).", "check_type": "paragraph_count", "expected": {"count": 2}}
+{"id": "if_14", "prompt": "دقیقاً ۴ راه صرفه‌جویی در مصرف آب را با علامت `* ` فهرست کن.", "check_type": "star_bullet_count", "expected": {"count": 4}}
+{"id": "if_15", "prompt": "یک شعر یا متن کوتاه درباره‌ی باران بنویس که دقیقاً ۴ خط داشته باشد.", "check_type": "line_count", "expected": {"count": 4}}
+{"id": "if_16", "prompt": "دقیقاً ۲ دلیل برای یادگیری زبان برنامه‌نویسی پایتون بنویس و هر کدام را در یک پاراگراف بیاور.", "check_type": "paragraph_count", "expected": {"count": 2}}
+{"id": "if_17", "prompt": "فهرستی شامل دقیقاً ۶ کشور آسیایی به صورت شماره‌گذاری‌شده (`1.` تا `6.`) بنویس.", "check_type": "numbered_count", "expected": {"count": 6}}
+{"id": "if_18", "prompt": "دقیقاً ۳ تفاوت بین چای سبز و چای سیاه را با بولت `- ` بنویس.", "check_type": "bullet_count", "expected": {"count": 3}}
+{"id": "if_19", "prompt": "یک برنامه روزانه صبحگاهی در دقیقاً ۳ خط بنویس (هر خط یک فعالیت).", "check_type": "line_count", "expected": {"count": 3}}
+{"id": "if_20", "prompt": "دقیقاً ۴ ویژگی یک دوست خوب را به صورت بولت `- ` بنویس.", "check_type": "bullet_count", "expected": {"count": 4}}
+{"id": "if_21", "prompt": "در کمتر از ۱۵ کلمه توضیح بده چرا آسمان آبی است.", "check_type": "max_words", "expected": {"max": 15}}
+{"id": "if_22", "prompt": "درباره‌ی تاریخچه نوروز حداقل ۸۰ کلمه بنویس.", "check_type": "min_words", "expected": {"min": 80}}
+{"id": "if_23", "prompt": "فقط در ۱ جمله کوتاه بگو هوش مصنوعی چیست.", "check_type": "sentence_count", "expected": {"min": 1, "max": 1}}
+{"id": "if_24", "prompt": "در دقیقاً ۲ جمله درباره‌ی فواید کتاب‌خوانی بنویس.", "check_type": "sentence_count", "expected": {"min": 2, "max": 2}}
+{"id": "if_25", "prompt": "یک داستان بسیار کوتاه بنویس که بین ۳۰ تا ۶۰ کلمه داشته باشد.", "check_type": "word_range", "expected": {"min": 30, "max": 60}}
+{"id": "if_26", "prompt": "پایتخت ژاپن را فقط در یک کلمه بنویس.", "check_type": "max_words", "expected": {"max": 2}}
+{"id": "if_27", "prompt": "حداقل ۶۰ کلمه درباره‌ی تاثیر فناوری بر آموزش بنویس.", "check_type": "min_words", "expected": {"min": 60}}
+{"id": "if_28", "prompt": "فقط در ۱ جمله توضیح بده فتوسنتز چیست.", "check_type": "sentence_count", "expected": {"min": 1, "max": 1}}
+{"id": "if_29", "prompt": "درباره‌ی شهر شیراز متنی بنویس که حداکثر ۲۵ کلمه باشد.", "check_type": "max_words", "expected": {"max": 25}}
+{"id": "if_30", "prompt": "درباره‌ی امنیت رمز عبور متنی بین ۴۰ تا ۸۰ کلمه بنویس.", "check_type": "word_range", "expected": {"min": 40, "max": 80}}
+{"id": "if_31", "prompt": "درباره‌ی گوشی هوشمند بنویس، اما هرگز از کلمه «اینترنت» و «صفحه» استفاده نکن.", "check_type": "forbidden_words", "expected": {"words": ["اینترنت", "صفحه"]}}
+{"id": "if_32", "prompt": "فواید سفر را توضیح بده و حتماً کلمات «تجربه»، «فرهنگ» و «آرامش» را در متن به کار ببر.", "check_type": "required_words", "expected": {"words": ["تجربه", "فرهنگ", "آرامش"]}}
+{"id": "if_33", "prompt": "درباره‌ی یادگیری ماشین توضیح بده، ولی هیچ کلمه انگلیسی (حروف لاتین) در پاسخ ننویس.", "check_type": "no_latin", "expected": {}}
+{"id": "if_34", "prompt": "پاسخت باید فقط با حروف و کلمات فارسی باشد و شامل هیچ عددی (نه فارسی و نه انگلیسی) نباشد؛ درباره‌ی فصل پاییز بنویس.", "check_type": "no_digits", "expected": {}}
+{"id": "if_35", "prompt": "یک متن کوتاه درباره‌ی قهوه بنویس که بدون استفاده از علامت ویرگول (`،` یا `,`) باشد.", "check_type": "forbidden_words", "expected": {"words": ["،", ","]}}
+{"id": "if_36", "prompt": "درباره‌ی کوهنوردی بنویس و کلمه «قله» را حداقل ۲ بار در متن تکرار کن.", "check_type": "word_freq", "expected": {"word": "قله", "min": 2}}
+{"id": "if_37", "prompt": "توضیح بده چرا ورزش مهم است؛ اما از کلمات «بدن» و «سلامت» استفاده نکن.", "check_type": "forbidden_words", "expected": {"words": ["بدن", "سلامت"]}}
+{"id": "if_38", "prompt": "متنی درباره‌ی دریا بنویس که حتماً شامل کلمات «موج»، «ساحل» و «آبی» باشد.", "check_type": "required_words", "expected": {"words": ["موج", "ساحل", "آبی"]}}
+{"id": "if_39", "prompt": "درباره‌ی پایتون بنویس و بدون هیچ کاراکتر انگلیسی، مزایای آن را توضیح بده.", "check_type": "no_latin", "expected": {}}
+{"id": "if_40", "prompt": "یک پیام تبریک تولد بنویس که کلمه «تولد» دقیقاً ۱ بار در آن آمده باشد.", "check_type": "word_freq_exact", "expected": {"word": "تولد", "count": 1}}
+{"id": "if_41", "prompt": "پاسخت را دقیقاً با عبارت «سلام دوست عزیز،» شروع کن و با «موفق باشی.» تمام کن؛ موضوع: انگیزه برای درس خواندن.", "check_type": "start_end", "expected": {"start": "سلام دوست عزیز،", "end": "موفق باشی."}}
+{"id": "if_42", "prompt": "کل پاسخ را داخل دبل‌کوتیشن (`\"...\"`) قرار بده؛ یک جمله انگیزشی کوتاه بنویس.", "check_type": "wrapped_quotes", "expected": {}}
+{"id": "if_43", "prompt": "پاسخ را با یک عنوان مارک‌داون (`# ...`) شروع کن و زیر آن ۲ خط توضیح درباره‌ی انرژی خورشیدی بنویس.", "check_type": "starts_with", "expected": {"prefix": "# "}}
+{"id": "if_44", "prompt": "اسم سه دانشمند ایرانی را بنویس و هر اسم را داخل `**...**` بولد کن.", "check_type": "min_bold", "expected": {"count": 3}}
+{"id": "if_45", "prompt": "کد یک تابع پایتون برای جمع دو عدد را فقط داخل بلاک کد ```python ... ``` بنویس و هیچ توضیحی بیرون بلاک نده.", "check_type": "code_block_only", "expected": {}}
+{"id": "if_46", "prompt": "پاسخ را با «نتیجه:» تمام کن و قبل از آن یک توضیح کوتاه درباره‌ی بازیافت بنویس.", "check_type": "ends_with", "expected": {"suffix": "نتیجه:"}}
+{"id": "if_47", "prompt": "دقیقاً ۲ مورد درباره‌ی مدیریت زمان بنویس؛ هر مورد با `- ` شروع شود و هیچ حروف انگلیسی در پاسخ نباشد.", "check_type": "bullet_and_no_latin", "expected": {"count": 2}}
+{"id": "if_48", "prompt": "یک ایمیل رسمی کوتاه برای درخواست مرخصی بنویس که با «با احترام» تمام شود.", "check_type": "ends_with", "expected": {"suffix": "با احترام"}}
+{"id": "if_49", "prompt": "سه ویژگی آب را در قالب JSON با کلید `properties` (آرایه ۳ عضوی) بنویس و هیچ کلمه انگلیسی خارج از کلید JSON ننویس.", "check_type": "json_keys", "expected": {"keys": ["properties"], "no_extra": true}}
+{"id": "if_50", "prompt": "فقط کلمه «تایید» را بنویس؛ هیچ کاراکتر یا کلمه دیگری اضافه نکن.", "check_type": "exact_text", "expected": {"text": "تایید"}}
