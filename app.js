@@ -3,13 +3,15 @@
    Fill DOWNLOADS with real GGUF URLs to activate the buttons.
    ============================================================ */
 
+const HF_MODEL_FILES_URL = "https://huggingface.co/sl-hapy/Salist-Pocket-2B/tree/main";
+
 const DOWNLOADS = {
-  litert_int8: "https://huggingface.co/sl-hapy/Salist-Pocket-2B-litert-lm/resolve/main/Salist-Pocket-vl-int8.litertlm?download=true", // Salist-Pocket-vl-int8.litertlm
-  q4_k_m: "",  // Salist-Pocket-Q4_K_M.gguf
-  q5_k_m: "",  // Salist-Pocket-Q5_K_M.gguf
-  q6_k: "",    // Salist-Pocket-Q6_K.gguf
-  q8_0: "",    // Salist-Pocket-Q8_0.gguf
-  bf16: ""     // Salist-Pocket-BF16.gguf
+  litert_int8: HF_MODEL_FILES_URL,
+  q4_k_m: HF_MODEL_FILES_URL,
+  q5_k_m: HF_MODEL_FILES_URL,
+  q6_k: HF_MODEL_FILES_URL,
+  q8_0: HF_MODEL_FILES_URL,
+  bf16: HF_MODEL_FILES_URL
 };
 
 
@@ -279,6 +281,9 @@ const BENCH = {
     "dl.q6.desc": "نسخهٔ شش‌بیتی باکیفیت؛ پیش‌فرض خوب برای دسکتاپ.",
     "dl.q8.desc": "نسخهٔ هشت‌بیتی، نزدیک‌ترین به دقت کامل میان نسخه‌های کوانتایزه.",
     "dl.bf16.desc": "وزن‌های بدون کوانتیزه‌سازی برای ارزیابی و کارهای بعدی.",
+    "dl.hf.note": "برای انتخاب و دانلود مستقیم هر نسخه، وارد مخزن مدل در Hugging Face شوید.",
+    "btn.donate": "حمایت مالی",
+    "footer.donate": "حمایت مالی",
     "apps.t": "برنامه‌های سازگار",
     "apps.d": "برنامه‌های پیشنهادی برای اجرای نسخه‌های LiteRT-LM و GGUF روی گوشی و کامپیوتر.",
     "app.litert": "LiteRT-LM · اندروید",
@@ -492,9 +497,7 @@ const BENCH = {
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       const key = el.getAttribute("data-i18n");
       if (key === "dl.btn") {
-        const holder = el.closest("[data-variant]");
-        const variant = holder.getAttribute("data-label") || holder.getAttribute("data-variant").toUpperCase();
-        el.textContent = (next === "fa" ? "دانلود " : "Download ") + variant;
+        el.textContent = next === "fa" ? "دریافت از Hugging Face" : "Get on Hugging Face";
       } else if (dict[key] !== undefined) {
         el.textContent = dict[key];
       }

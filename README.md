@@ -13,6 +13,14 @@
   <code>2.2B Parameters</code> · <code>24 Layers (18 GDN + 6 Full)</code> · <code>248K Vocabulary</code> · <code>262K Context</code> · <code>Vision 512×512</code>
 </p>
 
+<p align="center">
+  <a href="https://salist.ir">Website</a> ·
+  <a href="https://huggingface.co/sl-hapy/Salist-Pocket-2B">Hugging Face Weights</a> ·
+  <a href="https://huggingface.co/spaces/sl-hapy/Salist-Pocket">Live Demo</a> ·
+  <a href="https://huggingface.co/datasets/sl-hapy/salist-persian-benchmarks">Benchmarks</a> ·
+  <a href="https://daramet.com/salist">Donate</a>
+</p>
+
 ---
 
 ## Highlights
@@ -137,6 +145,8 @@ Dataset on Hugging Face: [`sl-hapy/salist-persian-benchmarks`](https://huggingfa
 
 ## Builds & Compatible Apps
 
+All GGUF quantizations and LiteRT-LM weights are hosted on Hugging Face: **[`sl-hapy/Salist-Pocket-2B`](https://huggingface.co/sl-hapy/Salist-Pocket-2B/tree/main)**
+
 ### Phone · LiteRT-LM
 
 | Build | Format | Size | Notes |
@@ -192,6 +202,14 @@ Load `Salist-Pocket-vl-int8.litertlm` directly in **Google AI Edge Gallery** for
 ## معرفی کوتاه (فارسی)
 
 **سالیست پاکت (Salist Pocket)** یک مدل ۲.۲ میلیارد‌پارامتری چندوجهی با معماری توجه هیبریدی (۱۸ لایه توجه خطی GDN + ۶ لایه توجه کامل) و رمزگذار تصویر `۵۱۲×۵۱۲` است که به‌صورت کاملاً آفلاین روی گوشی (`LiteRT-LM`) و کامپیوتر (`GGUF`) اجرا می‌شود. این مدل با تمرکز ویژه بر زبان فارسی، درک تصویر، حالت تفکر و فراخوانی ابزار طراحی شده و در ارزیابی ۱۵۰ پرامپتی فارسی امتیاز **۷۴.۷٪** کسب کرده است.
+
+---
+
+## Support / Donate
+
+If you find Salist Pocket useful, you can support future Persian on-device model releases:
+
+- **Donate:** [https://daramet.com/salist](https://daramet.com/salist)
 
 ---
 
