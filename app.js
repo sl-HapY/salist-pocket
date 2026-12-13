@@ -1142,7 +1142,7 @@ const BENCH = {
 
   document.querySelectorAll(".arch-panel .two-col > .solid-card:first-child .card-top").forEach(function (head) {
     head.addEventListener("click", function () {
-      if (window.innerWidth > 760) return;
+      if (window.innerWidth > 900) return;
       const card = head.closest(".solid-card");
       if (card) card.classList.toggle("arch-desc-open");
     });
