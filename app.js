@@ -578,8 +578,8 @@ const BENCH = {
 
   tabBars.forEach(function (bar) {
     const tabs = Array.prototype.slice.call(bar.querySelectorAll(".lg-tab"));
-    const panelSelector = bar.classList.contains("arch-tabs") ? ".arch-panel" : ".usage-panel";
-    const panels = Array.prototype.slice.call(document.querySelectorAll(panelSelector));
+    const panelSelector = bar.classList.contains("arch-tabs") ? ".arch-panel" : (bar.classList.contains("bench-tabs") ? "" : ".usage-panel");
+    const panels = panelSelector ? Array.prototype.slice.call(document.querySelectorAll(panelSelector)) : [];
 
     tabs.forEach(function (tab, ti) {
       tab.addEventListener("keydown", function (event) {
@@ -1139,6 +1139,14 @@ const BENCH = {
     }
     if (replay) replay.addEventListener("click", playRadar);
   })();
+
+  document.querySelectorAll(".arch-panel .two-col > .solid-card:first-child .card-top").forEach(function (head) {
+    head.addEventListener("click", function () {
+      if (window.innerWidth > 760) return;
+      const card = head.closest(".solid-card");
+      if (card) card.classList.toggle("arch-desc-open");
+    });
+  });
 
   document.querySelectorAll("[data-placeholder]").forEach(function (link) {
     link.addEventListener("click", function (event) {

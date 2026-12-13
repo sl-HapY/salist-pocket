@@ -436,11 +436,14 @@ This 3:1 hybrid ratio gives you the speed and low RAM footprint of a recurrent m
         <h2 data-split data-i18n="bench.title">Benchmarks</h2>
         <p class="body-text" data-i18n="bench.desc">Evaluated locally across 150 open Persian prompts covering instruction following, tool execution, and cultural reasoning—compared side-by-side against Qwen3.5 2B, Diba-mini, and LFM3 2B.</p>
       </div>
-      <div class="bench-filters reveal" role="group" aria-label="Benchmark category">
-        <button type="button" class="bench-filter active" data-bfilter="all" data-i18n="bf.all">All (150)</button>
-        <button type="button" class="bench-filter" data-bfilter="g.if" data-i18n="bf.if">IFEval (50)</button>
-        <button type="button" class="bench-filter" data-bfilter="g.tool" data-i18n="bf.tool">Tools (50)</button>
-        <button type="button" class="bench-filter" data-bfilter="g.fa" data-i18n="bf.fa">Reasoning &amp; Culture (50)</button>
+      <div class="tab-bar-wrap reveal">
+        <div class="lg-tab-bar bench-tabs" role="tablist" aria-label="Benchmark category" style="--lg-index: 0;">
+          <button type="button" role="tab" class="lg-tab active" data-bfilter="all" data-selected="" aria-selected="true"><span data-i18n="bf.all">All (150)</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.if" aria-selected="false"><span data-i18n="bf.if">IFEval (50)</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.tool" aria-selected="false"><span data-i18n="bf.tool">Tools (50)</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.fa" aria-selected="false"><span data-i18n="bf.fa">Reasoning &amp; Culture (50)</span></button>
+          <span class="lg-tab-lens" aria-hidden="true"></span>
+        </div>
       </div>
       <div class="table-wrap bench-wrap collapsed reveal" id="benchTable">
         <div id="benchTableInner"></div>
@@ -617,8 +620,8 @@ print(out["choices"][0]["text"])</code></pre>
     </div>
     <div class="footer-links">
       <a href="#license" onclick="var d=document.getElementById('licenseDetails');if(d)d.open=true;">License</a>
-      <a href="#" data-placeholder="GitHub">GitHub</a>
-      <a href="#" data-placeholder="Hugging Face">Hugging Face</a>
+      <a href="https://github.com/sl-HapY/salist-pocket" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://huggingface.co/sl-HapY/salist-pocket" target="_blank" rel="noopener noreferrer">Hugging Face</a>
     </div>
   </footer>
 </div>
