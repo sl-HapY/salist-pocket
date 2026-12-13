@@ -32,8 +32,8 @@
 
 Built as native **LiteRT-LM** packages for mobile hardware, bringing fast Persian text and visual understanding directly to your phone without relying on cloud servers:
 
-- **The first Persian LiteRT-LM model:** Packaged for Google's on-device runtime with `INT8` (including `512×512` Vision) and `INT4` weights ready for phones.
-- **INT4 for compact, INT8 for quality:** `INT4` suits mid-range phones and tight memory; `INT8` keeps maximum detail and multimodal vision on flagship devices.
+- **The first Persian LiteRT-LM model:** Packaged for Google's on-device runtime with `INT8` weights and `512×512` Vision ready for phones.
+- **INT8 for mobile fidelity:** `INT8` quantization preserves Persian fluency and visual accuracy on modern smartphones.
 - **Offline & private:** Prompts never leave the phone, and it keeps working in airplane mode.
 - **GGUF works too:** Load the GGUF builds in mobile apps such as **OffGrid AI**.
 
@@ -85,7 +85,7 @@ Every fourth block (layers `4, 8, 12, 16, 20, 24`) runs exact scaled dot-product
 <details>
 <summary><strong>4. FFN & Norms</strong></summary>
 
-Each block pairs attention with a **SwiGLU** feed-forward network (`2,048 → 6,144 → 2,048` with `SiLU` gating), pre-normalized with `RMSNorm (eps=1e-6)` for stability even under `INT4`/`INT8` quantization, plus `1` Multi-Token Prediction (`MTP`) layer for faster generation.
+Each block pairs attention with a **SwiGLU** feed-forward network (`2,048 → 6,144 → 2,048` with `SiLU` gating), pre-normalized with `RMSNorm (eps=1e-6)` for stability even under `INT8`/`GGUF` quantization, plus `1` Multi-Token Prediction (`MTP`) layer for faster generation.
 
 </details>
 
@@ -141,7 +141,6 @@ Dataset on Hugging Face: [`sl-hapy/salist-persian-benchmarks`](https://huggingfa
 
 | Build | Format | Size | Notes |
 | --- | --- | :---: | --- |
-| `Salist-Pocket-INT4.litertlm` | `INT4 · 4-bit` | Compact | Tuned for mid-range phones and limited RAM. |
 | `Salist-Pocket-vl-int8.litertlm` | `INT8 + Vision` | `2.12 GiB` | Full multimodal bundle (`512×512` Vision + INT8 decoder). |
 
 ### Computers · GGUF

@@ -197,8 +197,8 @@
       </div>
       <div class="two-col mobile-col">
         <div class="card-grid stack compact-cards">
-          <div class="solid-card reveal from-left"><div class="card-top"><span class="icon-tile"><svg><use href="#i-phone"/></svg></span><div class="field-label"><span data-i18n="mob1.t">The first Persian LiteRT-LM model</span></div></div><p class="card-text" data-i18n="mob1.d">Packaged for Google's on-device runtime with INT8 and INT4 weights ready for phones.</p></div>
-          <div class="solid-card reveal from-left"><div class="card-top"><span class="icon-tile"><svg><use href="#i-sliders"/></svg></span><div class="field-label"><span data-i18n="mob2.t">INT4 for compact, INT8 for quality</span></div></div><p class="card-text" data-i18n="mob2.d">INT4 suits mid-range phones and tight memory; INT8 keeps more detail on high-end devices.</p></div>
+          <div class="solid-card reveal from-left"><div class="card-top"><span class="icon-tile"><svg><use href="#i-phone"/></svg></span><div class="field-label"><span data-i18n="mob1.t">The first Persian LiteRT-LM model</span></div></div><p class="card-text" data-i18n="mob1.d">Packaged for Google's on-device runtime with INT8 weights and 512×512 Vision ready for phones.</p></div>
+          <div class="solid-card reveal from-left"><div class="card-top"><span class="icon-tile"><svg><use href="#i-sliders"/></svg></span><div class="field-label"><span data-i18n="mob2.t">INT8 for mobile fidelity</span></div></div><p class="card-text" data-i18n="mob2.d">INT8 quantization preserves Persian fluency and visual accuracy on modern smartphones.</p></div>
           <div class="solid-card reveal from-left"><div class="card-top"><span class="icon-tile"><svg><use href="#i-wifi-off"/></svg></span><div class="field-label"><span data-i18n="mob3.t">Offline and private</span></div></div><p class="card-text" data-i18n="mob3.d">Prompts never leave the phone, and it keeps working in airplane mode.</p></div>
           <div class="solid-card reveal from-left"><div class="card-top"><span class="icon-tile"><svg><use href="#i-box"/></svg></span><div class="field-label"><span data-i18n="mob4.t">GGUF works too</span></div></div><p class="card-text" data-i18n="mob4.d">Prefer a llama.cpp-based app? Load the GGUF builds in PocketPal AI or similar.</p></div>
         </div>
@@ -213,7 +213,7 @@
             <g class="pb pb3"><rect class="p-user" x="94" y="212" width="96" height="30" rx="12"/><rect class="p-line" x="106" y="224" width="70" height="5" rx="2.5"/></g>
             <g class="pb pb4"><rect class="p-bot" x="70" y="256" width="104" height="46" rx="12"/><circle class="p-dot" cx="94" cy="279" r="4"/><circle class="p-dot p-d2" cx="110" cy="279" r="4"/><circle class="p-dot p-d3" cx="126" cy="279" r="4"/></g>
             <rect class="p-bar" x="82" y="318" width="96" height="16" rx="8"/>
-            <g class="chip c1"><rect x="6" y="90" width="58" height="26" rx="13"/><text x="35" y="107" text-anchor="middle">INT4</text></g>
+            <g class="chip c1"><rect x="6" y="90" width="58" height="26" rx="13"/><text x="35" y="107" text-anchor="middle">Vision</text></g>
             <g class="chip c2"><rect x="198" y="200" width="58" height="26" rx="13"/><text x="227" y="217" text-anchor="middle">INT8</text></g>
             <g class="chip c3"><rect x="2" y="262" width="82" height="26" rx="13"/><text x="43" y="279" text-anchor="middle">LiteRT-LM</text></g>
           </svg>
@@ -335,7 +335,7 @@ This 3:1 hybrid ratio gives you the speed and low RAM footprint of a recurrent m
             <div class="card-top"><span class="icon-tile"><svg><use href="#i-sliders"/></svg></span><div class="field-label"><span data-i18n="ffn.title">Feed-forward &amp; norms</span></div></div>
             <p class="card-text" data-i18n="ffn.desc">Every transformer block pairs attention with a SwiGLU feed-forward network that expands the 2,048-dimensional hidden state to 6,144 intermediate channels via SiLU gating before projecting back to 2,048.
 
-• Residual Stability: Pre-normalization with RMSNorm (eps 1e-6) keeps activation magnitudes and gradients well-behaved across all 24 layers, even under INT4 and INT8 quantization.
+• Residual Stability: Pre-normalization with RMSNorm (eps 1e-6) keeps activation magnitudes and gradients well-behaved across all 24 layers, even under INT8 and GGUF quantization.
 • Faster Generation (MTP): A dedicated Multi-Token Prediction (MTP) layer predicts upcoming tokens in parallel, enabling speculative decoding speedups in compatible runtimes.</p>
           </div>
           <div class="solid-card reveal from-right">
@@ -478,10 +478,9 @@ This 3:1 hybrid ratio gives you the speed and low RAM footprint of a recurrent m
         <h2 data-split data-i18n="dl.title">Downloads</h2>
         <p class="body-text" data-i18n="dl.desc">Choose native LiteRT-LM bundles for Android and mobile apps, or standard GGUF weights for desktop runtimes and local servers.</p>
       </div>
-      <div class="sub-head reveal"><h3 data-i18n="dl.mob.t">Phone · LiteRT-LM</h3><p class="body-text" data-i18n="dl.mob.d">Ready-to-run mobile packages with integrated Persian text and vision support, available in compact INT4 and high-fidelity INT8.</p></div>
-      <div class="download-grid cols2" id="downloads-mobile">
-        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-zap"/></svg></span><span class="field-label"><span>LiteRT-LM INT4</span></span></span><span class="badge-pill mono">INT4 · 4-bit</span></div><p class="card-text" data-i18n="dl.int4.desc">Lightweight 4-bit package tuned for mid-range phones and limited RAM.</p><div class="file-item"><span class="file-name">Salist-Pocket-INT4.litertlm</span><span class="file-size">INT4</span></div><button type="button" class="solid-button" data-variant="litert_int4" data-label="LiteRT INT4"><svg><use href="#i-download"/></svg><span data-i18n="dl.btn">Download LiteRT INT4</span></button></div>
-        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-eye"/></svg></span><span class="field-label"><span>LiteRT-LM INT8 + Vision</span></span></span><span class="badge-pill mono">2.12 GiB</span></div><p class="card-text" data-i18n="dl.int8.desc">Full multimodal package combining the 512×512 vision encoder with an INT8 decoder.</p><div class="file-item"><span class="file-name">Salist-Pocket-vl-int8.litertlm</span><span class="file-size">2.12 GiB</span></div><button type="button" class="solid-button" data-variant="litert_int8" data-label="LiteRT INT8"><svg><use href="#i-download"/></svg><span data-i18n="dl.btn">Download LiteRT INT8</span></button></div>
+      <div class="sub-head reveal"><h3 data-i18n="dl.mob.t">Phone · LiteRT-LM</h3><p class="body-text" data-i18n="dl.mob.d">Ready-to-run mobile package with integrated Persian text and 512×512 vision support in high-fidelity INT8.</p></div>
+      <div class="download-grid cols1" id="downloads-mobile">
+        <div class="solid-card dl-card reveal flip" style="grid-column: 1 / -1;"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-eye"/></svg></span><span class="field-label"><span>LiteRT-LM INT8 + Vision</span></span></span><span class="badge-pill mono">2.12 GiB</span></div><p class="card-text" data-i18n="dl.int8.desc">Full multimodal package combining the 512×512 vision encoder with an INT8 decoder.</p><div class="file-item"><span class="file-name">Salist-Pocket-vl-int8.litertlm</span><span class="file-size">2.12 GiB</span></div><button type="button" class="solid-button" data-variant="litert_int8" data-label="LiteRT INT8"><svg><use href="#i-download"/></svg><span data-i18n="dl.btn">Download LiteRT INT8</span></button></div>
       </div>
       <div class="sub-head reveal"><h3 data-i18n="dl.gguf.t">Computers · GGUF</h3><p class="body-text" data-i18n="dl.gguf.d">Standard GGUF builds in five precisions, compatible with llama.cpp, LM Studio, Ollama, and desktop clients.</p></div>
       <div class="download-grid">
@@ -596,7 +595,7 @@ print(out["choices"][0]["text"])</code></pre>
         <details class="faq-item reveal"><summary><span class="icon-tile sm"><svg><use href="#i-play"/></svg></span><span class="q" data-i18n="faq2.q">Which runtimes are supported?</span><span class="faq-plus">+</span></summary><p data-i18n="faq2.a">GGUF apps such as llama.cpp, LM Studio and Ollama on computers, and LiteRT-LM on phones.</p></details>
         <details class="faq-item reveal"><summary><span class="icon-tile sm"><svg><use href="#i-sliders"/></svg></span><span class="q" data-i18n="faq3.q">Which build should I choose?</span><span class="faq-plus">+</span></summary><p data-i18n="faq3.a">Q4_K_M for phones and small memories, Q6_K or Q8_0 for desktop quality, BF16 for reference evaluation.</p></details>
         <details class="faq-item reveal"><summary><span class="icon-tile sm"><svg><use href="#i-ruler"/></svg></span><span class="q" data-i18n="faq5.q">How long is the context?</span><span class="faq-plus">+</span></summary><p data-i18n="faq5.a">Up to 262,144 positions. Usable context depends on available memory and your runtime settings.</p></details>
-        <details class="faq-item reveal"><summary><span class="icon-tile sm"><svg><use href="#i-grid"/></svg></span><span class="q" data-i18n="faq8.q">Can it run on a phone?</span><span class="faq-plus">+</span></summary><p data-i18n="faq8.a">Yes. Use the LiteRT-LM INT4 build, or Q4_K_M in a llama.cpp-based app; plan for roughly the file size plus room for the context cache.</p></details>
+        <details class="faq-item reveal"><summary><span class="icon-tile sm"><svg><use href="#i-grid"/></svg></span><span class="q" data-i18n="faq8.q">Can it run on a phone?</span><span class="faq-plus">+</span></summary><p data-i18n="faq8.a">Yes. Use the LiteRT-LM INT8 build in Google AI Edge Gallery, or Q4_K_M in OffGrid AI; plan for roughly the file size plus room for the context cache.</p></details>
       </div>
     </section>
 
