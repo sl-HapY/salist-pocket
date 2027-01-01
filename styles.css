@@ -1108,3 +1108,28 @@ html[dir="rtl"] .model-hub-cta svg {
     grid-template-columns: 1fr;
   }
 }
+
+/* === Responsive Wordmark Fit (SALIST / سالیست) === */
+.wordmark {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.wordmark.wordmark-brand {
+  font-size: clamp(3.1rem, 14vw, 11.5rem);
+  line-height: 1.05;
+  margin-bottom: 0;
+}
+.wordmark.wordmark-brand .wm-word {
+  max-width: 100%;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .wordmark.wordmark-brand {
+    font-size: clamp(2.8rem, 15.5vw, 7.5rem);
+  }
+}
+@media (max-width: 600px) {
+  .wordmark.wordmark-brand {
+    font-size: clamp(2.3rem, 16vw, 4.8rem);
+  }
+}
