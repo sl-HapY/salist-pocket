@@ -336,6 +336,28 @@ const BENCH = {
     "dl.s08.bf16.desc": "وزن مرجع بدون کوانتیزه‌سازی برای ارزیابی و آموزش تکمیلی.",
     "dl.s08.mm.desc": "پروجکتور بینایی مشترک (ViT دوازده‌لایه) برای ورودی تصویر همراه فایل‌های GGUF.",
     "dl.hf.note": "برای انتخاب و دانلود مستقیم هر نسخه، وارد مخزن مدل در Hugging Face شوید.",
+    "nav.models": "مدل‌ها",
+    "nav.about": "درباره ما",
+    "nav.community": "جامعه",
+    "br.wm": "سالیست",
+    "br.wm.sub": "آزمایشگاه مستقل هوش مصنوعی فارسی",
+    "br.title": "سالیست لبز",
+    "br.sub": "مدل‌های هوش مصنوعی فارسی؛ سریع، خصوصی و اجرا روی دستگاه.",
+    "br.desc": "ما در سالیست لبز مدل‌های زبانی فشرده، دوزبانه و تخصصی فارسی می‌سازیم تا بدون نیاز به سرورهای ابری و با حفظ کامل حریم خصوصی، مستقیم روی گوشی و کامپیوتر شما اجرا شوند.",
+    "br.cta.models": "مشاهدهٔ مدل‌ها",
+    "br.cta.tg": "کانال تلگرام",
+    "br.models.t": "مدل‌های ما",
+    "br.models.d": "هر مدل برای یک کاربرد مشخص طراحی شده است. برای مشخصات کامل، بنچمارک‌ها و دانلود، وارد صفحهٔ اختصاصی هر مدل شوید.",
+    "br.about.t": "چرا سالیست لبز؟",
+    "br.about.d": "تمرکز ما روی کیفیت واقعی فارسی، شفافیت در ارزیابی و اجرای سبک آفلاین است.",
+    "br.a1.t": "آفلاین و خصوصی",
+    "br.a1.d": "داده‌ها و اسناد شما روی دستگاه خودتان می‌ماند؛ بدون API، بدون اشتراک و بدون ارسال به سرور.",
+    "br.a2.t": "فارسی‌محور و کاربردی",
+    "br.a2.d": "آموزش و پالایش دقیق برای نگارش طبیعی فارسی، ابزارها، استدلال و خلاصه‌سازی مستند.",
+    "br.a3.t": "بنچمارک باز و ضدتقلب",
+    "br.a3.d": "مجموعهٔ عمومی ۷۷۰ پرامپتی فارسی برای مقایسهٔ شفاف و قابل بازتولید همهٔ مدل‌ها.",
+    "br.open.bench": "مشاهدهٔ بنچمارک باز",
+    "br.open.demo": "دموی آنلاین",
     "nav.m2b": "مدل 2B",
     "nav.m08b": "مدل 0.8B",
     "hub.2b.badge": "عمومی · چندوجهی",
@@ -625,7 +647,7 @@ const BENCH = {
 
     document.querySelectorAll("[data-split]").forEach(splitWords);
 
-    document.title = next === "fa" ? (document.body.getAttribute("data-title-fa") || "سالیست پاکت — سالیست لبز") : (document.body.getAttribute("data-title-en") || "Salist Pocket — Salist Labs");
+    document.title = next === "fa" ? (document.body.getAttribute("data-title-fa") || "سالیست لبز — هوش مصنوعی فارسی") : (document.body.getAttribute("data-title-en") || "Salist Labs — On-device Persian AI");
     updateLayerTitles(next);
     if (!silent) { try { localStorage.setItem("site-lang", next); } catch (err) { /* ignore */ } }
     requestAnimationFrame(function () { positionLens(); measureMarquee(); if (typeof placeAllLenses === "function") placeAllLenses(); });
