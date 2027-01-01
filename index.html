@@ -435,33 +435,42 @@ This 3:1 hybrid ratio gives you the speed and low RAM footprint of a recurrent m
     <section class="section" id="benchmarks">
       <span class="section-num" data-parallax="-0.12" aria-hidden="true">04</span>
       <div class="section-head reveal from-left">
-        <h2 data-split data-i18n="bench.title">Benchmarks</h2>
-        <p class="body-text" data-i18n="bench.desc">Evaluated locally across 150 open Persian prompts covering instruction following, tool execution, and cultural reasoning—compared side-by-side against Qwen3.5 2B, Diba-mini, and LFM3 2B.</p>
+        <h2 data-split data-i18n="bench.title">Benchmarks (v2.0)</h2>
+        <p class="body-text" data-i18n="bench.desc">Evaluated locally on our open, anti-cheat 770-prompt Persian suite (7 categories × 110 prompts) with enable_thinking=False across 10 models.</p>
       </div>
       <div class="tab-bar-wrap reveal">
         <div class="lg-tab-bar bench-tabs" role="tablist" aria-label="Benchmark category" style="--lg-index: 0;">
-          <button type="button" role="tab" class="lg-tab active" data-bfilter="all" data-selected="" aria-selected="true"><span data-i18n="bf.all">All (150)</span></button>
-          <button type="button" role="tab" class="lg-tab" data-bfilter="g.if" aria-selected="false"><span data-i18n="bf.if">IFEval (50)</span></button>
-          <button type="button" role="tab" class="lg-tab" data-bfilter="g.tool" aria-selected="false"><span data-i18n="bf.tool">Tools (50)</span></button>
-          <button type="button" role="tab" class="lg-tab" data-bfilter="g.fa" aria-selected="false"><span data-i18n="bf.fa">Reasoning &amp; Culture (50)</span></button>
+          <button type="button" role="tab" class="lg-tab active" data-bfilter="all" data-selected="" aria-selected="true"><span data-i18n="bf.all">All (770)</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.if" aria-selected="false"><span data-i18n="bf.if">IFEval</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.tool" aria-selected="false"><span data-i18n="bf.tool">Tools</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.fa" aria-selected="false"><span data-i18n="bf.fa">Reasoning</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.rag" aria-selected="false"><span data-i18n="bf.rag">RAG</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.tr" aria-selected="false"><span data-i18n="bf.tr">Translation</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.code" aria-selected="false"><span data-i18n="bf.code">Coding</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.master" aria-selected="false"><span data-i18n="bf.master">Mastery</span></button>
           <span class="lg-tab-lens" aria-hidden="true"></span>
         </div>
       </div>
       <div class="table-wrap bench-wrap collapsed reveal" id="benchTable">
         <div id="benchTableInner"></div>
         <div class="bench-dl-bar" id="benchDownloads">
-          <div class="bench-dl-head"><svg><use href="#i-download"/></svg><span data-i18n="bench.dl.t">Benchmark prompts (150 · JSONL)</span></div>
+          <div class="bench-dl-head"><svg><use href="#i-download"/></svg><span data-i18n="bench.dl.t">Benchmark v2.0 files (770 · JSONL + eval.py)</span></div>
           <div class="bench-dl-chips">
-            <button type="button" class="bench-dl-chip" data-bench-file="fa_ifeval_50.jsonl"><svg><use href="#i-download"/></svg><span>fa_ifeval_50.jsonl</span><small>11 KB</small></button>
-            <button type="button" class="bench-dl-chip" data-bench-file="fa_tools_50.jsonl"><svg><use href="#i-download"/></svg><span>fa_tools_50.jsonl</span><small>30 KB</small></button>
-            <button type="button" class="bench-dl-chip" data-bench-file="fa_reasoning_culture_50.jsonl"><svg><use href="#i-download"/></svg><span>fa_reasoning_culture_50.jsonl</span><small>35 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_ifeval_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_ifeval_110.jsonl</span><small>24 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_tools_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_tools_110.jsonl</span><small>67 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_reasoning_culture_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_reasoning_culture_110.jsonl</span><small>55 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_rag_hallucination_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_rag_hallucination_110.jsonl</span><small>114 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_translation_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_translation_110.jsonl</span><small>63 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_coding_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_coding_110.jsonl</span><small>51 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_persian_mastery_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_persian_mastery_110.jsonl</span><small>36 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="eval.py"><svg><use href="#i-download"/></svg><span>eval.py</span><small>32 KB</small></button>
           </div>
         </div>
       </div>
       <button type="button" class="solid-button bench-toggle" id="benchToggle" aria-expanded="false" aria-controls="benchTable"><span data-i18n="bench.more">Show all benchmarks</span><svg><use href="#i-arrow"/></svg></button>
       <div class="bench-viz-grid">
         <div class="solid-card reveal" id="benchAvg">
-          <div class="card-top"><span class="icon-tile"><svg><use href="#i-chart"/></svg></span><div class="field-label"><span data-i18n="bench.avg">Overall Persian benchmark score (150 prompts)</span></div></div>
+          <div class="card-top"><span class="icon-tile"><svg><use href="#i-chart"/></svg></span><div class="field-label"><span data-i18n="bench.avg">Overall Persian benchmark v2.0 score (770 prompts)</span></div></div>
           <div class="avg-bars" id="avgBars"></div>
         </div>
         <div class="solid-card reveal" id="benchRadarCard">
@@ -473,7 +482,7 @@ This 3:1 hybrid ratio gives you the speed and low RAM footprint of a recurrent m
           <div class="radar-legend" id="radarLegend"></div>
         </div>
       </div>
-      <p class="foot-note reveal" data-i18n="bench.src">All 4 models were evaluated locally on the same 150-prompt Persian suite under identical prompting and deterministic scoring.</p>
+      <p class="foot-note reveal" data-i18n="bench.src">Core 9-model scores match summary (1).csv verbatim (including coding). Salist Pocket 0.8B was evaluated on the same 770 prompts using the fixed eval.py loop regex.</p>
     </section>
 
     <!-- ================= DOWNLOADS ================= -->
@@ -481,19 +490,28 @@ This 3:1 hybrid ratio gives you the speed and low RAM footprint of a recurrent m
       <span class="section-num" data-parallax="-0.12" aria-hidden="true">05</span>
       <div class="section-head reveal from-left">
         <h2 data-split data-i18n="dl.title">Downloads</h2>
-        <p class="body-text" data-i18n="dl.desc">Choose native LiteRT-LM bundles for Android and mobile apps, or standard GGUF weights for desktop runtimes and local servers.</p>
+        <p class="body-text" data-i18n="dl.desc">Download Salist Pocket 2B or Salist Pocket 0.8B from Hugging Face — native LiteRT-LM for Android, or standard GGUF for desktop and local servers.</p>
       </div>
-      <div class="sub-head reveal"><h3 data-i18n="dl.mob.t">Phone · LiteRT-LM</h3><p class="body-text" data-i18n="dl.mob.d">Ready-to-run mobile package with integrated Persian text and 512×512 vision support in high-fidelity INT8.</p></div>
+      <div class="sub-head reveal"><h3 data-i18n="dl.mob.t">Phone · Salist Pocket 2B (LiteRT-LM)</h3><p class="body-text" data-i18n="dl.mob.d">Ready-to-run mobile package with integrated Persian text and 512×512 vision support in high-fidelity INT8.</p></div>
       <div class="download-grid cols1" id="downloads-mobile">
         <div class="solid-card dl-card reveal flip" style="grid-column: 1 / -1;"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-eye"/></svg></span><span class="field-label"><span>LiteRT-LM INT8 + Vision</span></span></span><span class="badge-pill mono">2.12 GiB</span></div><p class="card-text" data-i18n="dl.int8.desc">Full multimodal package combining the 512×512 vision encoder with an INT8 decoder.</p><div class="file-item"><span class="file-name">Salist-Pocket-vl-int8.litertlm</span><span class="file-size">2.12 GiB</span></div><button type="button" class="solid-button" data-variant="litert_int8" data-label="LiteRT INT8"><svg><use href="#i-download"/></svg><span data-i18n="dl.btn">Download LiteRT INT8</span></button></div>
       </div>
-      <div class="sub-head reveal"><h3 data-i18n="dl.gguf.t">Computers · GGUF</h3><p class="body-text" data-i18n="dl.gguf.d">Standard GGUF builds in five precisions, compatible with llama.cpp, LM Studio, Ollama, and desktop clients.</p></div>
+      <div class="sub-head reveal"><h3 data-i18n="dl.gguf.t">Computers · Salist Pocket 2B (GGUF)</h3><p class="body-text" data-i18n="dl.gguf.d">Standard GGUF builds in five precisions, compatible with llama.cpp, LM Studio, Ollama, and desktop clients.</p></div>
       <div class="download-grid">
         <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-zap"/></svg></span><span class="field-label"><span>Q4_K_M</span></span></span><span class="badge-pill mono">1.29 GB</span></div><p class="card-text" data-i18n="dl.q4.desc">Smallest practical build for phones and low-memory laptops.</p><div class="file-item"><span class="file-name">Salist-Pocket-Q4_K_M.gguf</span><span class="file-size">4-bit</span></div><button type="button" class="solid-button" data-variant="q4_k_m"><svg><use href="#i-download"/></svg><span data-i18n="dl.btn">Download Q4_K_M</span></button></div>
         <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-chat"/></svg></span><span class="field-label"><span>Q5_K_M</span></span></span><span class="badge-pill mono">1.42 GB</span></div><p class="card-text" data-i18n="dl.q5.desc">A step up from Q4 with better quality for a small size increase.</p><div class="file-item"><span class="file-name">Salist-Pocket-Q5_K_M.gguf</span><span class="file-size">5-bit</span></div><button type="button" class="solid-button" data-variant="q5_k_m"><svg><use href="#i-download"/></svg><span data-i18n="dl.btn">Download Q5_K_M</span></button></div>
         <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-cpu"/></svg></span><span class="field-label"><span>Q6_K</span></span></span><span class="badge-pill mono">1.56 GB</span></div><p class="card-text" data-i18n="dl.q6.desc">High-quality six-bit build; a good desktop default.</p><div class="file-item"><span class="file-name">Salist-Pocket-Q6_K.gguf</span><span class="file-size">6-bit</span></div><button type="button" class="solid-button" data-variant="q6_k"><svg><use href="#i-download"/></svg><span data-i18n="dl.btn">Download Q6_K</span></button></div>
         <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-eye"/></svg></span><span class="field-label"><span>Q8_0</span></span></span><span class="badge-pill mono">2.01 GB</span></div><p class="card-text" data-i18n="dl.q8.desc">Eight-bit build, closest to full precision among quantized builds.</p><div class="file-item"><span class="file-name">Salist-Pocket-Q8_0.gguf</span><span class="file-size">8-bit</span></div><button type="button" class="solid-button" data-variant="q8_0"><svg><use href="#i-download"/></svg><span data-i18n="dl.btn">Download Q8_0</span></button></div>
         <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-box"/></svg></span><span class="field-label"><span>BF16</span></span></span><span class="badge-pill mono">3.78 GB</span></div><p class="card-text" data-i18n="dl.bf16.desc">Unquantized weights for evaluation and further fine-tuning.</p><div class="file-item"><span class="file-name">Salist-Pocket-BF16.gguf</span><span class="file-size">16-bit</span></div><button type="button" class="solid-button" data-variant="bf16"><svg><use href="#i-download"/></svg><span data-i18n="dl.btn">Download BF16</span></button></div>
+      </div>
+      <div class="sub-head reveal"><h3 data-i18n="dl.s08.t">Lightweight · Salist Pocket 0.8B (GGUF)</h3><p class="body-text" data-i18n="dl.s08.d">Compact 752M-parameter Persian hybrid model (18 GDN + 6 full GQA layers), 262K context, search summarization up to 6K with [1][2] citations, and Micro-Think mode.</p></div>
+      <div class="download-grid" id="downloads-08b">
+        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-zap"/></svg></span><span class="field-label"><span>0.8B · Q4_K_M</span></span></span><span class="badge-pill mono">510 MB</span></div><p class="card-text" data-i18n="dl.s08.q4.desc">Ultra-light build for phones and low-memory laptops.</p><div class="file-item"><span class="file-name">Salist-Pocket-0.8B-Q4_K_M.gguf</span><span class="file-size">4-bit</span></div><button type="button" class="solid-button" data-variant="s08_q4_k_m"><svg><use href="#i-download"/></svg><span>Download 0.8B Q4_K_M</span></button></div>
+        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-chat"/></svg></span><span class="field-label"><span>0.8B · Q5_K_M</span></span></span><span class="badge-pill mono">554 MB</span></div><p class="card-text" data-i18n="dl.s08.q5.desc">Balanced speed and Persian quality.</p><div class="file-item"><span class="file-name">Salist-Pocket-0.8B-Q5_K_M.gguf</span><span class="file-size">5-bit</span></div><button type="button" class="solid-button" data-variant="s08_q5_k_m"><svg><use href="#i-download"/></svg><span>Download 0.8B Q5_K_M</span></button></div>
+        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-cpu"/></svg></span><span class="field-label"><span>0.8B · Q6_K</span></span></span><span class="badge-pill mono">601 MB</span></div><p class="card-text" data-i18n="dl.s08.q6.desc">Recommended desktop default.</p><div class="file-item"><span class="file-name">Salist-Pocket-0.8B-Q6_K.gguf</span><span class="file-size">6-bit</span></div><button type="button" class="solid-button" data-variant="s08_q6_k"><svg><use href="#i-download"/></svg><span>Download 0.8B Q6_K</span></button></div>
+        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-eye"/></svg></span><span class="field-label"><span>0.8B · Q8_0</span></span></span><span class="badge-pill mono">774 MB</span></div><p class="card-text" data-i18n="dl.s08.q8.desc">Closest to full precision; best for RAG and search.</p><div class="file-item"><span class="file-name">Salist-Pocket-0.8B-Q8_0.gguf</span><span class="file-size">8-bit</span></div><button type="button" class="solid-button" data-variant="s08_q8_0"><svg><use href="#i-download"/></svg><span>Download 0.8B Q8_0</span></button></div>
+        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-box"/></svg></span><span class="field-label"><span>0.8B · BF16</span></span></span><span class="badge-pill mono">1.41 GB</span></div><p class="card-text" data-i18n="dl.s08.bf16.desc">Unquantized reference weights for evaluation and fine-tuning.</p><div class="file-item"><span class="file-name">Salist-Pocket-0.8B-BF16.gguf</span><span class="file-size">16-bit</span></div><button type="button" class="solid-button" data-variant="s08_bf16"><svg><use href="#i-download"/></svg><span>Download 0.8B BF16</span></button></div>
+        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-eye"/></svg></span><span class="field-label"><span>0.8B · Vision</span></span></span><span class="badge-pill mono">196 MB</span></div><p class="card-text" data-i18n="dl.s08.mm.desc">Shared 12-layer ViT vision projector for GGUF image input.</p><div class="file-item"><span class="file-name">Salist-Pocket-0.8B-mmproj-f16.gguf</span><span class="file-size">f16</span></div><button type="button" class="solid-button" data-variant="s08_mmproj"><svg><use href="#i-download"/></svg><span>Download mmproj-f16</span></button></div>
       </div>
       <div class="sub-head reveal"><h3 data-i18n="apps.t">Compatible apps</h3><p class="body-text" data-i18n="apps.d">Recommended apps for running LiteRT-LM and GGUF builds on your phone or computer.</p></div>
       <div class="apps-grid reveal">
@@ -623,7 +641,9 @@ print(out["choices"][0]["text"])</code></pre>
     <div class="footer-links">
       <a href="#license" onclick="var d=document.getElementById('licenseDetails');if(d)d.open=true;">License</a>
       <a href="https://github.com/sl-HapY/salist-pocket" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://huggingface.co/sl-hapy/Salist-Pocket-2B" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+      <a href="https://huggingface.co/sl-hapy/Salist-Pocket-2B" target="_blank" rel="noopener noreferrer">HF 2B</a>
+      <a href="https://huggingface.co/sl-hapy/Salist-Pocket-0.8B" target="_blank" rel="noopener noreferrer">HF 0.8B</a>
+      <a href="https://huggingface.co/datasets/sl-hapy/salist-persian-benchmarks" target="_blank" rel="noopener noreferrer">Benchmarks</a>
       <a href="https://huggingface.co/spaces/sl-hapy/Salist-Pocket" target="_blank" rel="noopener noreferrer">Live Demo</a>
       <a href="https://daramet.com/salist" target="_blank" rel="noopener noreferrer" data-i18n="footer.donate">Donate</a>
     </div>
