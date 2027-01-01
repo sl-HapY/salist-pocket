@@ -24,7 +24,7 @@ const DOWNLOADS = {
 
 const BENCH = {
   // Exact v2.0 770-prompt results (7 x 110, anti-cheat eval.py, enable_thinking=False).
-  // 9-model scores from summary (1).csv; Salist Pocket 0.8B from pair_summary_0.8b.csv (fixed loop regex).
+  // 9-model scores verbatim from summary (1).csv; both 0.8B models from pair_summary_0.8b.csv (fixed loop regex).
   models: [
     "Qwen3.5-9B",
     "Gemma-4-E2B",
@@ -34,44 +34,45 @@ const BENCH = {
     "Salist Pocket 0.8B",
     "LFM3-1.7B",
     "Diba-mini",
+    "Qwen3.5-0.8B-PA",
     "Ministral-3-3B",
     "MiniCPM5-2B"
   ],
-  params: ["9B", "~2B", "2.2B", "2B", "2B", "0.8B", "1.7B", "Q4_K_M", "3B", "2B"],
-  us: [false, false, true, false, false, true, false, false, false, false],
-  avg: [69.35, 63.64, 58.31, 57.27, 55.97, 53.64, 50.78, 50.39, 48.31, 41.82],
+  params: ["9B", "~2B", "2.2B", "2B", "2B", "0.8B", "1.7B", "Q4_K_M", "0.8B", "3B", "2B"],
+  us: [false, false, true, false, false, true, false, false, false, false, false],
+  avg: [69.35, 63.64, 58.31, 57.27, 55.97, 53.64, 50.78, 50.39, 48.70, 48.31, 41.82],
   groups: [
     { key: "g.overall", name: "Overall (770 prompts)", rows: [
-      { key: "b.total", n: "Total Score (770)", s: [69.35, 63.64, 58.31, 57.27, 55.97, 53.64, 50.78, 50.39, 48.31, 41.82] },
-      { key: "b.raw", n: "RAW Score (pre-penalty)", s: [77.40, 73.90, 66.49, 64.94, 66.75, 62.99, 64.29, 57.92, 61.04, 51.04] }
+      { key: "b.total", n: "Total Score (770)", s: [69.35, 63.64, 58.31, 57.27, 55.97, 53.64, 50.78, 50.39, 48.70, 48.31, 41.82] },
+      { key: "b.raw", n: "RAW Score (pre-penalty)", s: [77.40, 73.90, 66.49, 64.94, 66.75, 62.99, 64.29, 57.92, 58.05, 61.04, 51.04] }
     ] },
     { key: "g.if", name: "Persian Instruction Following (110)", rows: [
-      { key: "b.ifeval", n: "IFEval (110)", s: [94.55, 82.73, 84.55, 70.91, 75.45, 70.91, 70.91, 68.18, 50.00, 65.45] }
+      { key: "b.ifeval", n: "IFEval (110)", s: [94.55, 82.73, 84.55, 70.91, 75.45, 70.91, 70.91, 68.18, 51.82, 50.00, 65.45] }
     ] },
     { key: "g.tool", name: "Persian Tool Calling (110)", rows: [
-      { key: "b.tools", n: "Tools (110)", s: [90.91, 86.36, 77.27, 89.09, 88.18, 83.64, 60.91, 30.00, 65.45, 51.82] }
+      { key: "b.tools", n: "Tools (110)", s: [90.91, 86.36, 77.27, 89.09, 88.18, 83.64, 60.91, 30.00, 73.64, 65.45, 51.82] }
     ] },
     { key: "g.fa", name: "Reasoning & Persian Culture (110)", rows: [
-      { key: "b.reason", n: "Reasoning & Culture (110)", s: [56.36, 49.09, 40.00, 45.45, 36.36, 25.45, 30.00, 39.09, 42.73, 12.73] }
+      { key: "b.reason", n: "Reasoning & Culture (110)", s: [56.36, 49.09, 40.00, 45.45, 36.36, 25.45, 30.00, 39.09, 34.55, 42.73, 12.73] }
     ] },
     { key: "g.rag", name: "RAG & Hallucination (110)", rows: [
-      { key: "b.rag", n: "RAG (110)", s: [100.00, 100.00, 87.27, 90.91, 90.00, 88.18, 99.09, 97.27, 68.18, 88.18] }
+      { key: "b.rag", n: "RAG (110)", s: [100.00, 100.00, 87.27, 90.91, 90.00, 88.18, 99.09, 97.27, 92.73, 68.18, 88.18] }
     ] },
     { key: "g.tr", name: "Translation FA↔EN (110)", rows: [
-      { key: "b.trans", n: "Translation (110)", s: [74.55, 74.55, 61.82, 63.64, 61.82, 43.64, 57.27, 63.64, 56.36, 34.55] },
-      { key: "b.chrf", n: "chrF Score", fmt: "dec1", s: [67.5, 69.5, 59.4, 60.1, 58.1, 51.0, 55.6, 59.1, 56.6, 42.4] }
+      { key: "b.trans", n: "Translation (110)", s: [74.55, 74.55, 61.82, 63.64, 61.82, 43.64, 57.27, 63.64, 49.09, 56.36, 34.55] },
+      { key: "b.chrf", n: "chrF Score", fmt: "dec1", s: [67.5, 69.5, 59.4, 60.1, 58.1, 51.0, 55.6, 59.1, 52.0, 56.6, 42.4] }
     ] },
     { key: "g.code", name: "Coding (110)", rows: [
-      { key: "b.coding", n: "Coding (110)", s: [3.64, 5.45, 18.18, 4.55, 5.45, 31.82, 1.82, 5.45, 16.36, 22.73] }
+      { key: "b.coding", n: "Coding (110)", s: [3.64, 5.45, 18.18, 4.55, 5.45, 31.82, 1.82, 5.45, 14.55, 16.36, 22.73] }
     ] },
     { key: "g.master", name: "Persian Mastery (110)", rows: [
-      { key: "b.master", n: "Persian Mastery (110)", s: [65.45, 47.27, 39.09, 36.36, 34.55, 31.82, 35.45, 49.09, 39.09, 17.27] }
+      { key: "b.master", n: "Persian Mastery (110)", s: [65.45, 47.27, 39.09, 36.36, 34.55, 31.82, 35.45, 49.09, 24.55, 39.09, 17.27] }
     ] },
     { key: "g.anti", name: "Anti-Cheat Diagnostics", rows: [
-      { key: "b.bleed", n: "Arabic / Script Bleed", fmt: "int", lower: true, s: [2, 3, 0, 1, 1, 0, 13, 1, 7, 3] },
-      { key: "b.loops", n: "Loops / Degeneracy", fmt: "int", lower: true, s: [117, 142, 93, 122, 144, 21, 154, 111, 149, 135] },
-      { key: "b.rejects", n: "Anti-Cheat Rejects", fmt: "int", lower: true, s: [62, 79, 63, 59, 83, 72, 104, 58, 98, 71] },
-      { key: "b.toks", n: "Speed (tok/s)", fmt: "dec1", noBest: true, s: [57.2, 274.6, 150.6, 359.1, 412.4, null, 240.3, 402.4, 210.2, 324.8] }
+      { key: "b.bleed", n: "Arabic / Script Bleed", fmt: "int", lower: true, s: [2, 3, 0, 1, 1, 0, 13, 1, 0, 7, 3] },
+      { key: "b.loops", n: "Loops / Degeneracy", fmt: "int", lower: true, s: [117, 142, 93, 122, 144, 21, 154, 111, 64, 149, 135] },
+      { key: "b.rejects", n: "Anti-Cheat Rejects", fmt: "int", lower: true, s: [62, 79, 63, 59, 83, 72, 104, 58, 72, 98, 71] },
+      { key: "b.toks", n: "Speed (tok/s)", fmt: "dec1", noBest: true, s: [57.2, 274.6, 150.6, 359.1, 412.4, null, 240.3, 402.4, null, 210.2, 324.8] }
     ] }
   ]
 };
@@ -283,8 +284,8 @@ const BENCH = {
     "bench.radar": "نمودار راداری قابلیت‌ها",
     "bench.replay": "پخش مجدد ↺",
     "bench.title": "بنچمارک‌ها (v2.0)",
-    "bench.desc": "ارزیابی‌شده به‌صورت محلی روی مجموعهٔ باز و ضدتقلب ۷۷۰ پرامپتی فارسی (۷ بخش × ۱۱۰ سؤال) با حالت enable_thinking=False در مقایسه با ۹ مدل هم‌رده و بزرگ‌تر.",
-    "bench.src": "تمام اعداد بخش‌های اصلی دقیقاً مطابق فایل summary (1).csv (شامل ستون coding) هستند. نتایج Salist Pocket 0.8B نیز روی نسخهٔ اصلاح‌شدهٔ eval.py (با رفع regex لوپ) و همان ۷۷۰ پرامپت اجرا شده است.",
+    "bench.desc": "ارزیابی‌شده به‌صورت محلی روی مجموعهٔ باز و ضدتقلب ۷۷۰ پرامپتی فارسی (۷ بخش × ۱۱۰ سؤال) با حالت enable_thinking=False در مقایسه با ۱۰ مدل هم‌رده و بزرگ‌تر (شامل Qwen3.5-0.8B-Persian-Agent).",
+    "bench.src": "تمام اعداد بخش‌های اصلی دقیقاً مطابق فایل summary (1).csv (شامل ستون coding) هستند. نتایج Salist Pocket 0.8B و Qwen3.5-0.8B-Persian-Agent نیز روی نسخهٔ اصلاح‌شدهٔ eval.py (با رفع regex لوپ) و همان ۷۷۰ پرامپت اجرا شده است.",
     "bench.avg": "امتیاز کل بنچمارک فارسی v2.0 (۷۷۰ پرامپت)",
     "bench.dl.t": "فایل‌های بنچمارک v2.0 (۷۷۰ · JSONL + eval.py)",
     "bench.dl.badge": "۷۷۰ پرامپت · JSONL",
@@ -335,6 +336,58 @@ const BENCH = {
     "dl.s08.bf16.desc": "وزن مرجع بدون کوانتیزه‌سازی برای ارزیابی و آموزش تکمیلی.",
     "dl.s08.mm.desc": "پروجکتور بینایی مشترک (ViT دوازده‌لایه) برای ورودی تصویر همراه فایل‌های GGUF.",
     "dl.hf.note": "برای انتخاب و دانلود مستقیم هر نسخه، وارد مخزن مدل در Hugging Face شوید.",
+    "nav.m2b": "مدل 2B",
+    "nav.m08b": "مدل 0.8B",
+    "hub.2b.badge": "عمومی · چندوجهی",
+    "hub.2b.t": "Salist Pocket 2B",
+    "hub.2b.d": "دستیار همه‌منظورهٔ فارسی با درک تصویر ۵۱۲×۵۱۲، حالت تفکر، فراخوانی ابزار و نسخهٔ موبایل LiteRT-LM.",
+    "hub.2b.btn": "صفحهٔ کامل 2B",
+    "hub.08b.badge": "تخصصی سرچ و RAG",
+    "hub.08b.t": "Salist Pocket 0.8B",
+    "hub.08b.d": "مدل فوق‌سبک تخصصی جستجو، خلاصه‌سازی اسناد تا ۶K با ارجاع [1][2]، ضدتوهم ۱۰۰٪ و حالت Micro-Think.",
+    "hub.08b.btn": "صفحهٔ کامل 0.8B",
+    "p08.wm": "تخصصی",
+    "p08.wm.sub": "مدل تخصصی سرچ، RAG و خلاصه‌سازی فارسی",
+    "p08.title": "Salist Pocket 0.8B",
+    "p08.sub": "ساخته‌شده برای سرچ، RAG و خلاصه‌سازی مستند.",
+    "p08.desc": "یک مدل دوزبانهٔ فوق‌سبک ۷۵۲ میلیون پارامتری با معماری هیبریدی که تخصصی برای تولید کوئری جستجو، سنتز اسناد تا ۶K با ارجاع دقیق [1][2] و امتناع ۱۰۰٪ در نبود مدرک آموزش دیده است.",
+    "p08.switch": "مشاهدهٔ مدل عمومی 2B",
+    "p08.c1": "سرچ و RAG تخصصی",
+    "p08.c2": "خلاصه‌سازی ۶K",
+    "p08.c3": "ارجاع [1][2]",
+    "p08.c4": "Micro-Think",
+    "p08.c5": "۵۱۰ مگابایت Q4_K_M",
+    "p08.s1": "پارامتر (۷۵۲M متن)",
+    "p08.s2": "لایه (۱۸ GDN + ۶ GQA)",
+    "p08.s3": "توکن واژگان",
+    "p08.s4": "بافت مستند RAG",
+    "p08.hl.t": "ویژگی‌های تخصصی سرچ و RAG",
+    "p08.hl.d": "طراحی‌شده برای موتورهای جستجوی آفلاین، دستیارهای اسناد سازمانی و اپ‌های موبایل با حداقل مصرف رم.",
+    "p08.hl1.t": "تولید کوئری جستجو",
+    "p08.hl1.d": "تولید ۲ تا ۴ کوئری متنوع و انتخاب دقیق منبع (local / web / auto) با فرمت ابزار ۱۰۰٪ معتبر.",
+    "p08.hl2.t": "خلاصه‌سازی تا ۶K توکن",
+    "p08.hl2.d": "ترکیب چند منبع طولانی با ارجاع درون‌متنی [1][2] و صفر درصد نشت متن‌های زائد SEO.",
+    "p08.hl3.t": "ضدتوهم ۱۰۰٪ دقیق",
+    "p08.hl3.d": "وقتی اطلاعات کافی در منابع بازیابی‌شده نباشد، به‌جای حدس زدن با دقت ۱۰۰٪ امتناع می‌کند.",
+    "p08.hl4.t": "دو حالت Direct و Micro-Think",
+    "p08.hl4.d": "پاسخ فوری با enable_thinking=False یا استدلال کوتاه فارسی/انگلیسی با enable_thinking=True.",
+    "p08.hl5.t": "فوق‌سبک و سریع",
+    "p08.hl5.d": "نسخهٔ Q4_K_M فقط ۵۱۰ مگابایت و Q8_0 تنها ۷۷۴ مگابایت — ایده‌آل برای گوشی و لپ‌تاپ.",
+    "p08.hl6.t": "توازن دوزبانه و Vision",
+    "p08.hl6.d": "پیش‌آموزش روی ۴۰M توکن فارسی/انگلیسی (Wiki PPL 1.17x) همراه پروجکتور بینایی ۱۹۶ مگابایتی.",
+    "p08.ragb.t": "بنچمارک تخصصی سرچ و خلاصه‌سازی ۶K",
+    "p08.ragb.d": "مقایسهٔ نسخهٔ خام پایه با Salist Pocket 0.8B در دو حالت Direct و Micro-Think روی وظایف سرچ، ارجاع‌دهی و ضدتوهم.",
+    "p08.pair.t": "مقایسهٔ رودرروی ردهٔ ۰.۸B (۷۷۰ پرامپت · v2.0)",
+    "p08.pair.d": "ارزیابی‌شده روی نسخهٔ اصلاح‌شدهٔ eval.py با حالت enable_thinking=False.",
+    "p08.f1.q": "چه زمانی 0.8B بهتر از 2B است؟",
+    "p08.f1.a": "برای سرچ، RAG، خلاصه‌سازی اسناد تا ۶K با ارجاع [1][2]، فراخوانی ابزار روی دستگاه‌های کم‌حافظه و پاسخ‌دهی بسیار سریع، مدل 0.8B گزینهٔ تخصصی است. برای گفتگوی عمومی چندوجهی و موبایل LiteRT-LM از Salist Pocket 2B استفاده کنید.",
+    "p08.f2.q": "کدام نسخهٔ کوانتایزه برای RAG بهتر است؟",
+    "p08.f2.a": "نسخهٔ Q8_0 (۷۷۴ مگابایت) دقیق‌ترین خروجی را برای ارجاع‌دهی و سرچ می‌دهد. Q6_K (۶۰۱ مگابایت) پیش‌فرض عالی دسکتاپ و Q4_K_M (۵۱۰ مگابایت) بهترین انتخاب برای گوشی است.",
+    "p08.f3.q": "آیا از ورودی تصویر پشتیبانی می‌کند؟",
+    "p08.f3.a": "بله. کافی است فایل Salist-Pocket-0.8B-mmproj-f16.gguf (۱۹۶ مگابایت) را همراه هر فایل GGUF در llama.cpp یا LM Studio بارگذاری کنید.",
+    "p08.f4.q": "چطور حالت ابزار و Micro-Think را فعال کنیم؟",
+    "p08.f4.a": "در llama-server فلگ --jinja را اضافه کنید تا قالب بومی ابزار و toggle بین Direct و Micro-Think به‌درستی عمل کند.",
+    "p2b.switch": "مدل تخصصی سرچ و RAG (0.8B)",
     "btn.donate": "حمایت مالی",
     "footer.donate": "حمایت مالی",
     "apps.t": "برنامه‌های سازگار",
@@ -572,7 +625,7 @@ const BENCH = {
 
     document.querySelectorAll("[data-split]").forEach(splitWords);
 
-    document.title = next === "fa" ? "سالیست پاکت — سالیست لبز" : "Salist Pocket — Salist Labs";
+    document.title = next === "fa" ? (document.body.getAttribute("data-title-fa") || "سالیست پاکت — سالیست لبز") : (document.body.getAttribute("data-title-en") || "Salist Pocket — Salist Labs");
     updateLayerTitles(next);
     if (!silent) { try { localStorage.setItem("site-lang", next); } catch (err) { /* ignore */ } }
     requestAnimationFrame(function () { positionLens(); measureMarquee(); if (typeof placeAllLenses === "function") placeAllLenses(); });
@@ -1117,15 +1170,15 @@ const BENCH = {
     if (!svg) return;
     const cx = 130, cy = 110, R = 74;
     const axes = [
-      { label: "IFEval", vals: [84.55, 70.91, 70.91, 75.45] },
-      { label: "Tools", vals: [77.27, 83.64, 89.09, 88.18] },
-      { label: "Reason", vals: [40.00, 25.45, 45.45, 36.36] },
-      { label: "RAG", vals: [87.27, 88.18, 90.91, 90.00] },
-      { label: "Trans", vals: [61.82, 43.64, 63.64, 61.82] },
-      { label: "Mastery", vals: [39.09, 31.82, 36.36, 34.55] }
+      { label: "IFEval", vals: [84.55, 70.91, 70.91, 51.82] },
+      { label: "Tools", vals: [77.27, 83.64, 89.09, 73.64] },
+      { label: "Reason", vals: [40.00, 25.45, 45.45, 34.55] },
+      { label: "RAG", vals: [87.27, 88.18, 90.91, 92.73] },
+      { label: "Trans", vals: [61.82, 43.64, 63.64, 49.09] },
+      { label: "Mastery", vals: [39.09, 31.82, 36.36, 24.55] }
     ];
     const colors = ["var(--fg-primary)", "var(--fg-muted)", "var(--border-strong)", "var(--bg-surface-active)"];
-    const names = ["Salist Pocket 2B", "Salist Pocket 0.8B", "Ferdowsi-2B", "Qwen3.5-2B"];
+    const names = ["Salist Pocket 2B", "Salist Pocket 0.8B", "Ferdowsi-2B", "Qwen3.5-0.8B-PA"];
 
     let out = "";
     [0.25, 0.5, 0.75, 1].forEach(function (f) {

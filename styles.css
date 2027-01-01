@@ -1027,3 +1027,84 @@ main { gap: 44px; }
 @media (max-width: 900px) { .code-pair { grid-template-columns: 1fr; } }
 .code-label { position: absolute; top: 16px; inset-inline-start: 16px; z-index: 1; font-family: var(--font-mono); font-size: 0.72rem; color: var(--fg-muted); letter-spacing: 0.04em; }
 @media (prefers-reduced-motion: reduce) { .pipe-step:not(:last-child)::after { transform: none; animation: none; } .pipe-step .icon-tile { opacity: 1; scale: 1; } }
+
+
+/* === Model Hub Switcher === */
+.model-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.model-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .22s ease, border-color .22s ease, background-color .22s ease;
+}
+.model-hub-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+.model-hub-card.featured {
+  border-color: var(--border-strong);
+}
+.model-hub-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.model-hub-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--fg-primary);
+}
+.model-hub-desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--fg-muted);
+  margin: 0;
+  flex: 1;
+}
+.model-hub-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--fg-primary);
+  margin-top: 4px;
+}
+.model-hub-cta svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  transform: rotate(-90deg);
+}
+html[dir="rtl"] .model-hub-cta svg {
+  transform: rotate(90deg);
+}
+.rag-table-card {
+  overflow-x: auto;
+  padding: 0;
+}
+.rag-table-card table.bench {
+  margin: 0;
+  min-width: 560px;
+}
+@media (max-width: 720px) {
+  .model-hub-grid {
+    grid-template-columns: 1fr;
+  }
+}

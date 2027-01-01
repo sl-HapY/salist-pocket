@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salist Pocket 0.8B (Search &amp; RAG) — Salist Labs</title>
+<meta name="description" content="Salist Pocket — a local 2.2B multimodal hybrid-attention model by Salist Labs with 512×512 Vision, Tool Calling, and Thinking. LiteRT-LM and GGUF builds.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Salist Pocket — Salist Labs">
+<meta property="og:description" content="The first Persian multimodal LiteRT-LM model. A compact 2.2B hybrid-attention model with Vision, Tool Calling, and Thinking that runs on your phone and PC, offline.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAg0lEQVR42u3ZsQ2AMAxFQRsxNCtQMjAKKwBFivx7I5zswnL3OUZ97D6uWqWtwgMAAAAAAAAAAAAAILT+cwzNaNbBZQUAAAAAAAAAAAAAAMhsX+24MQEAAAAAAAAAAAAAALzKY8QKAAAAAAAAAAAAAAAQmceIFQAAAAAAAAAAAAAAILIHR80SOMrKZ60AAAAASUVORK5CYII=">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Salist Pocket","applicationCategory":"DeveloperApplication","operatingSystem":"Android, Windows, macOS, Linux","description":"A compact 2.2B-parameter multimodal hybrid-attention language model with 512x512 Vision, Tool Calling, and Thinking for on-device use, available as LiteRT-LM and GGUF.","creator":{"@type":"Organization","name":"Salist Labs"}}</script>
+<script>try{var d=document.documentElement,t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);var l=localStorage.getItem('site-lang');if(!l&&/^fa/i.test(navigator.language||''))l='fa';if(l==='fa'){d.lang='fa';d.dir='rtl';}}catch(e){}</script>
+<noscript><style>.reveal,.layer,.bit.on,.diagram .cell,.chat-body .msg,.table-wrap tbody tr,.pb{opacity:1!important;translate:none!important;scale:none!important;rotate:none!important;transform:none!important}.wi{translate:0 0!important;rotate:0deg!important}.msg.assistant .msg-txt>span:last-child{clip-path:none!important}.typing{display:none}</style></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top" data-title-en="Salist Pocket 0.8B (Search & RAG) — Salist Labs" data-title-fa="سالیست پاکت ۰.۸B (سرچ و RAG) — سالیست لبز">
+<a class="skip" href="#overview" data-i18n="skip">Skip to content</a>
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+<div class="bg-grid" id="bgGrid" aria-hidden="true"></div>
+
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="8 12 12 16 16 12"/><line x1="12" y1="8" x2="12" y2="16"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+  <symbol id="i-nodes" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6.6l3.2 4M7 17.4l3.2-4M13.8 10.6l3.4-3.6M13.8 13.4l3.4 3.6"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h16v2"/><line x1="12" y1="5" x2="12" y2="19"/><line x1="9" y1="19" x2="15" y2="19"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7L3 21l2-5.3A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.7"/><path d="M13.8 10.2A10 10 0 0 1 19 12.9"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M10.7 5.1A15 15 0 0 1 22 8.8"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="8.5" cy="14" r="1"/><circle cx="15.5" cy="14" r="1"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.3 17a10 10 0 1 1 17.4 0"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+</svg>
+
+<div class="app-container">
+  <!-- ================= HEADER ================= -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand-wrap" aria-label="Salist Pocket">
+        <div class="brand-icon-box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAg0lEQVR42u3ZsQ2AMAxFQRsxNCtQMjAKKwBFivx7I5zswnL3OUZ97D6uWqWtwgMAAAAAAAAAAAAAILT+cwzNaNbBZQUAAAAAAAAAAAAAAMhsX+24MQEAAAAAAAAAAAAAALzKY8QKAAAAAAAAAAAAAAAQmceIFQAAAAAAAAAAAAAAILIHR80SOMrKZ60AAAAASUVORK5CYII=" alt="Salist"></div>
+        <div class="brand-title-wrap">
+          <img class="salist-wm salist-wm-dark" src="data:image/png;base64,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" alt="Salist Labs">
+          <img class="salist-wm salist-wm-light" src="data:image/png;base64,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" alt="Salist Labs">
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Sections">
+        <a href="2b.html"><span data-i18n="nav.m2b">2B Model</span></a>
+        <a href="08b.html" aria-current="page"><span data-i18n="nav.m08b">0.8B Model</span></a>
+        <a href="#architecture" data-nav="architecture"><span data-i18n="nav.arch">Architecture</span></a>
+        <a href="#benchmarks" data-nav="benchmarks"><span data-i18n="nav.bench">Benchmarks</span></a>
+        <a href="#downloads" data-nav="downloads"><span data-i18n="nav.downloads">Downloads</span></a>
+        <a href="#usage" data-nav="usage"><span data-i18n="nav.usage">Get started</span></a>
+        <a href="#faq" data-nav="faq"><span data-i18n="nav.faq">FAQ</span></a>
+        <span class="nav-lens" id="navLens" aria-hidden="true"></span>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fa">FA</button>
+        </div>
+        <button type="button" class="solid-button solid-button-icon" id="themeToggle" data-i18n-aria="theme" aria-label="Toggle theme">
+          <svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button type="button" class="solid-button solid-button-icon nav-burger" id="navBurger" data-i18n-aria="menu" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+          <svg class="ic-menu"><use href="#i-menu"/></svg><svg class="ic-close"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wordmark" id="wordmark">
+      <span class="wm-word" aria-hidden="true"><span data-i18n="p08.wm">RAG</span></span>
+      <p class="wm-sub"><i aria-hidden="true"></i><span data-i18n="p08.wm.sub">Specialized Persian Search, RAG &amp; Summarization Model</span><i aria-hidden="true"></i></p>
+    </div>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="hero-copy reveal from-left" id="heroCopy">
+        <h1 data-split data-i18n="p08.title">Salist Pocket 0.8B</h1>
+        <p class="hero-sub hero-claim" data-i18n="p08.sub">Built for Search, RAG &amp; grounded summarization.</p>
+        <p class="body-text" data-i18n="p08.desc">An ultra-compact 752M-parameter bilingual hybrid-attention model specialized in generating diverse search queries, synthesizing up to 6K retrieved tokens with inline [1][2] citations, and strictly refusing when evidence is missing.</p>
+        <div class="cap-strip" aria-label="Capabilities">
+          <span class="cap-tag" data-i18n="p08.c1">Search &amp; RAG</span>
+          <span class="cap-tag" data-i18n="p08.c2">6K Summarization</span>
+          <span class="cap-tag" data-i18n="p08.c3">[1][2] Citations</span>
+          <span class="cap-tag" data-i18n="p08.c4">Micro-Think</span>
+          <span class="cap-tag" data-i18n="p08.c5">510 MB Q4_K_M</span>
+        </div>
+        <div class="main-actions-row">
+          <a href="#downloads" class="solid-button hero-btn solid-button-primary magnetic"><svg><use href="#i-download"/></svg><span data-i18n="btn.dl">Download weights</span></a>
+          <a href="#rag-benchmarks" class="solid-button hero-btn magnetic"><svg><use href="#i-chart"/></svg><span data-i18n="btn.bench">Benchmarks</span></a>
+          <a href="2b.html" class="solid-button hero-btn magnetic"><svg><use href="#i-nodes"/></svg><span data-i18n="p08.switch">Explore 2B General Model</span></a>
+          <a href="https://daramet.com/salist" target="_blank" rel="noopener noreferrer" class="solid-button hero-btn magnetic"><svg><use href="#i-heart"/></svg><span data-i18n="btn.donate">Donate</span></a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal from-right" id="heroVisual">
+        <svg class="orbit" id="heroOrbit" viewBox="0 0 400 400" aria-hidden="true">
+          <circle class="o-ring" cx="200" cy="200" r="190"/>
+          <circle class="o-ring o-dash" cx="200" cy="200" r="145"/>
+          <circle class="o-ring" cx="200" cy="200" r="100"/>
+          <circle class="o-node" cx="200" cy="10" r="6"/>
+          <circle class="o-node" cx="345" cy="200" r="5"/>
+          <circle class="o-node o-solid" cx="130" cy="330" r="5"/>
+          <circle class="o-node" cx="60" cy="130" r="4"/>
+          <circle class="o-node o-solid" cx="300" cy="100" r="4"/>
+        </svg>
+        <div class="solid-card chat-card">
+          <div class="chat-head"><span class="badge-pill">Search &amp; RAG · 0.8B</span></div>
+          <div class="chat-body">
+            <div class="msg user"><span class="msg-ic"><svg><use href="#i-user"/></svg></span><span class="msg-txt"><span class="who">You</span><span>Summarize the retrieved docs with citations.</span></span></div>
+            <div class="msg assistant"><span class="msg-ic"><svg><use href="#i-bot"/></svg></span><span class="msg-txt"><span class="who">Salist Pocket 0.8B</span><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span>According to source [1], the release targets offline search. Source [2] confirms 100% refusal when evidence is absent.</span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="stats-grid" aria-label="Key numbers">
+      <div class="solid-card stat reveal zoom">
+        <div class="ring-wrap"><svg class="ring" viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="28"/><circle class="ring-fg" cx="32" cy="32" r="28" pathLength="1" style="--f:.35"/></svg><svg class="ring-ic"><use href="#i-nodes"/></svg></div>
+        <span class="stat-n">0.8B</span><span class="stat-l" data-i18n="p08.s1">Params (752M text)</span>
+      </div>
+      <div class="solid-card stat reveal zoom">
+        <div class="ring-wrap"><svg class="ring" viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="28"/><circle class="ring-fg" cx="32" cy="32" r="28" pathLength="1" style="--f:.75"/></svg><svg class="ring-ic"><use href="#i-layers"/></svg></div>
+        <span class="stat-n">24</span><span class="stat-l" data-i18n="p08.s2">Layers (18 GDN + 6 GQA)</span>
+      </div>
+      <div class="solid-card stat reveal zoom">
+        <div class="ring-wrap"><svg class="ring" viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="28"/><circle class="ring-fg" cx="32" cy="32" r="28" pathLength="1" style="--f:.6"/></svg><svg class="ring-ic"><use href="#i-text"/></svg></div>
+        <span class="stat-n">248K</span><span class="stat-l" data-i18n="p08.s3">Vocabulary</span>
+      </div>
+      <div class="solid-card stat reveal zoom">
+        <div class="ring-wrap"><svg class="ring" viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="28"/><circle class="ring-fg" cx="32" cy="32" r="28" pathLength="1" style="--f:.82"/></svg><svg class="ring-ic"><use href="#i-ruler"/></svg></div>
+        <span class="stat-n">6K</span><span class="stat-l" data-i18n="p08.s4">Grounded RAG window</span>
+      </div>
+    </section>
+
+    <!-- ================= HIGHLIGHTS ================= -->
+    <section class="section" id="overview">
+      <span class="section-num" data-parallax="-0.12" aria-hidden="true">01</span>
+      <div class="section-head reveal from-left">
+        <h2 data-split data-i18n="p08.hl.t">Built for Search &amp; RAG</h2>
+        <p class="body-text" data-i18n="p08.hl.d">Designed specifically for offline search engines, private document assistants, and low-memory devices.</p>
+      </div>
+      <div class="card-grid cols3 compact-cards">
+        <div class="solid-card reveal"><div class="card-top"><span class="icon-tile"><svg><use href="#i-globe"/></svg></span><div class="field-label"><span data-i18n="p08.hl1.t">Search query planning</span></div></div><p class="card-text" data-i18n="p08.hl1.d">Generates 2–4 diverse search queries and picks local, web, or auto sources with 100% valid tool format.</p></div>
+        <div class="solid-card reveal"><div class="card-top"><span class="icon-tile"><svg><use href="#i-doc"/></svg></span><div class="field-label"><span data-i18n="p08.hl2.t">6K grounded synthesis</span></div></div><p class="card-text" data-i18n="p08.hl2.d">Synthesizes multi-source contexts up to 6K tokens with inline [1][2] citations and 0% SEO boilerplate leakage.</p></div>
+        <div class="solid-card reveal"><div class="card-top"><span class="icon-tile"><svg><use href="#i-shield"/></svg></span><div class="field-label"><span data-i18n="p08.hl3.t">100% anti-hallucination</span></div></div><p class="card-text" data-i18n="p08.hl3.d">Refuses with exact accuracy when retrieved documents lack sufficient evidence instead of guessing.</p></div>
+        <div class="solid-card reveal"><div class="card-top"><span class="icon-tile"><svg><use href="#i-cpu"/></svg></span><div class="field-label"><span data-i18n="p08.hl4.t">Direct &amp; Micro-Think</span></div></div><p class="card-text" data-i18n="p08.hl4.d">Instant replies with enable_thinking=False or concise bilingual reasoning traces with enable_thinking=True.</p></div>
+        <div class="solid-card reveal"><div class="card-top"><span class="icon-tile"><svg><use href="#i-zap"/></svg></span><div class="field-label"><span data-i18n="p08.hl5.t">Ultra-light &amp; fast</span></div></div><p class="card-text" data-i18n="p08.hl5.d">510 MB Q4_K_M and 774 MB Q8_0 — ideal for phones, laptops, and embedded local search stacks.</p></div>
+        <div class="solid-card reveal"><div class="card-top"><span class="icon-tile"><svg><use href="#i-eye"/></svg></span><div class="field-label"><span data-i18n="p08.hl6.t">Bilingual parity &amp; Vision</span></div></div><p class="card-text" data-i18n="p08.hl6.d">40M Persian/English CPT tokens (Wiki FA/EN PPL = 1.17x) plus a 196 MB shared ViT vision projector.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= SEARCH & RAG BENCHMARKS ================= -->
+    <section class="section" id="rag-benchmarks">
+      <span class="section-num" data-parallax="-0.12" aria-hidden="true">02</span>
+      <div class="section-head reveal from-left">
+        <h2 data-split data-i18n="p08.ragb.t">Search-Only &amp; 6K Summarization Benchmarks</h2>
+        <p class="body-text" data-i18n="p08.ragb.d">Before vs after evaluation of the raw 0.8B base model against Salist Pocket 0.8B in Direct and Micro-Think modes.</p>
+      </div>
+      <div class="solid-card rag-table-card reveal">
+        <table class="bench">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Raw Base (0.8B)</th>
+              <th class="us">Salist Pocket 0.8B (Direct)</th>
+              <th>Micro-Think</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Valid <code>search</code> Tool Format</td><td class="mono">58.0%</td><td class="mono us best">100.0%</td><td class="mono best">100.0%</td></tr>
+            <tr><td>2–4 Diverse Queries</td><td class="mono">54.0%</td><td class="mono us">98.0%</td><td class="mono best">100.0%</td></tr>
+            <tr><td>Valid Source (<code>local/web/auto</code>)</td><td class="mono">58.0%</td><td class="mono us best">100.0%</td><td class="mono best">100.0%</td></tr>
+            <tr><td>Grounded <code>[1][2]</code> Citation Accuracy</td><td class="mono">36.0%</td><td class="mono us best">92.0%</td><td class="mono">84.0%</td></tr>
+            <tr><td>Zero-SEO-Boilerplate Synthesis</td><td class="mono">100.0%</td><td class="mono us best">100.0%</td><td class="mono best">100.0%</td></tr>
+            <tr><td>Anti-Hallucination Exact Refusal</td><td class="mono">0.0%</td><td class="mono us best">100.0%</td><td class="mono best">100.0%</td></tr>
+            <tr><td>Clean <code>&lt;|im_end|&gt;</code> Stopping</td><td class="mono">50.0%</td><td class="mono us best">98.0%</td><td class="mono">96.0%</td></tr>
+            <tr><td>Wiki FA/EN PPL Ratio (closer to 1.0x)</td><td class="mono">1.32x</td><td class="mono us best">1.17x</td><td class="mono best">1.17x</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-head reveal" style="margin-top: 28px;">
+        <h3 data-i18n="p08.pair.t">0.8B Class Head-to-Head (770 prompts · v2.0)</h3>
+        <p class="body-text" data-i18n="p08.pair.d">Evaluated on the fixed eval.py anti-cheat suite with enable_thinking=False.</p>
+      </div>
+      <div class="solid-card rag-table-card reveal">
+        <table class="bench">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th class="us">Total (770)</th>
+              <th>RAW %</th>
+              <th>IFEval</th>
+              <th>Tools</th>
+              <th>Reasoning</th>
+              <th>RAG</th>
+              <th>Translation</th>
+              <th>Coding</th>
+              <th>Mastery</th>
+              <th>Bleed / Loops</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Salist-Pocket-0.8B-Q8_0</strong></td>
+              <td class="mono us best">53.64%</td>
+              <td class="mono best">62.99%</td>
+              <td class="mono best">70.91%</td>
+              <td class="mono best">83.64%</td>
+              <td class="mono">25.45%</td>
+              <td class="mono">88.18%</td>
+              <td class="mono">43.64%</td>
+              <td class="mono best">31.82%</td>
+              <td class="mono best">31.82%</td>
+              <td class="mono best">0 / 21</td>
+            </tr>
+            <tr>
+              <td>Qwen3.5-0.8B-Persian-Agent-Q8_0</td>
+              <td class="mono">48.70%</td>
+              <td class="mono">58.05%</td>
+              <td class="mono">51.82%</td>
+              <td class="mono">73.64%</td>
+              <td class="mono best">34.55%</td>
+              <td class="mono best">92.73%</td>
+              <td class="mono best">49.09%</td>
+              <td class="mono">14.55%</td>
+              <td class="mono">24.55%</td>
+              <td class="mono">0 / 64</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= FULL 11-MODEL BENCHMARKS ================= -->
+    <section class="section" id="benchmarks">
+      <span class="section-num" data-parallax="-0.12" aria-hidden="true">03</span>
+      <div class="section-head reveal from-left">
+        <h2 data-split data-i18n="bench.title">Benchmarks (v2.0)</h2>
+        <p class="body-text" data-i18n="bench.desc">Evaluated locally on our open, anti-cheat 770-prompt Persian suite (7 categories × 110 prompts) with enable_thinking=False across 11 models (including Qwen3.5-0.8B-Persian-Agent).</p>
+      </div>
+      <div class="tab-bar-wrap reveal">
+        <div class="lg-tab-bar bench-tabs" role="tablist" aria-label="Benchmark category" style="--lg-index: 0;">
+          <button type="button" role="tab" class="lg-tab active" data-bfilter="all" data-selected="" aria-selected="true"><span data-i18n="bf.all">All (770)</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.if" aria-selected="false"><span data-i18n="bf.if">IFEval</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.tool" aria-selected="false"><span data-i18n="bf.tool">Tools</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.fa" aria-selected="false"><span data-i18n="bf.fa">Reasoning</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.rag" aria-selected="false"><span data-i18n="bf.rag">RAG</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.tr" aria-selected="false"><span data-i18n="bf.tr">Translation</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.code" aria-selected="false"><span data-i18n="bf.code">Coding</span></button>
+          <button type="button" role="tab" class="lg-tab" data-bfilter="g.master" aria-selected="false"><span data-i18n="bf.master">Mastery</span></button>
+          <span class="lg-tab-lens" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="table-wrap bench-wrap collapsed reveal" id="benchTable">
+        <div id="benchTableInner"></div>
+        <div class="bench-dl-bar" id="benchDownloads">
+          <div class="bench-dl-head"><svg><use href="#i-download"/></svg><span data-i18n="bench.dl.t">Benchmark v2.0 files (770 · JSONL + eval.py)</span></div>
+          <div class="bench-dl-chips">
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_ifeval_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_ifeval_110.jsonl</span><small>24 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_tools_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_tools_110.jsonl</span><small>67 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_reasoning_culture_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_reasoning_culture_110.jsonl</span><small>55 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_rag_hallucination_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_rag_hallucination_110.jsonl</span><small>114 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_translation_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_translation_110.jsonl</span><small>63 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_coding_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_coding_110.jsonl</span><small>51 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="fa_persian_mastery_110.jsonl"><svg><use href="#i-download"/></svg><span>fa_persian_mastery_110.jsonl</span><small>36 KB</small></button>
+            <button type="button" class="bench-dl-chip" data-bench-file="eval.py"><svg><use href="#i-download"/></svg><span>eval.py</span><small>32 KB</small></button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="solid-button bench-toggle" id="benchToggle" aria-expanded="false" aria-controls="benchTable"><span data-i18n="bench.more">Show all benchmarks</span><svg><use href="#i-arrow"/></svg></button>
+      <div class="bench-viz-grid">
+        <div class="solid-card reveal" id="benchAvg">
+          <div class="card-top"><span class="icon-tile"><svg><use href="#i-chart"/></svg></span><div class="field-label"><span data-i18n="bench.avg">Overall Persian benchmark v2.0 score (770 prompts)</span></div></div>
+          <div class="avg-bars" id="avgBars"></div>
+        </div>
+        <div class="solid-card reveal" id="benchRadarCard">
+          <div class="card-header-row">
+            <span class="card-top"><span class="icon-tile"><svg><use href="#i-nodes"/></svg></span><div class="field-label"><span data-i18n="bench.radar">Capability profile</span></div></span>
+            <button type="button" class="mini-ctrl-btn" id="radarReplayBtn"><span data-i18n="bench.replay">Replay ↺</span></button>
+          </div>
+          <svg class="radar-svg play" id="benchRadar" viewBox="0 0 260 220" aria-label="Persian benchmark radar chart"></svg>
+          <div class="radar-legend" id="radarLegend"></div>
+        </div>
+      </div>
+      <p class="foot-note reveal" data-i18n="bench.src">Core 9-model scores match summary (1).csv verbatim (including coding). Salist Pocket 0.8B and Qwen3.5-0.8B-Persian-Agent were evaluated on the same 770 prompts using the fixed eval.py loop regex.</p>
+    </section>
+
+    <!-- ================= DOWNLOADS ================= -->
+    <section class="section" id="downloads">
+      <span class="section-num" data-parallax="-0.12" aria-hidden="true">04</span>
+      <div class="section-head reveal from-left">
+        <h2 data-split data-i18n="dl.s08.t">Lightweight · Salist Pocket 0.8B (GGUF)</h2>
+        <p class="body-text" data-i18n="dl.s08.d">Compact 752M-parameter Persian hybrid model (18 GDN + 6 full GQA layers), 262K context, search summarization up to 6K with [1][2] citations, and Micro-Think mode.</p>
+      </div>
+      <div class="download-grid" id="downloads-08b">
+        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-zap"/></svg></span><span class="field-label"><span>0.8B · Q4_K_M</span></span></span><span class="badge-pill mono">510 MB</span></div><p class="card-text" data-i18n="dl.s08.q4.desc">Ultra-light build for phones and low-memory laptops.</p><div class="file-item"><span class="file-name">Salist-Pocket-0.8B-Q4_K_M.gguf</span><span class="file-size">4-bit</span></div><button type="button" class="solid-button" data-variant="s08_q4_k_m"><svg><use href="#i-download"/></svg><span>Download 0.8B Q4_K_M</span></button></div>
+        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-chat"/></svg></span><span class="field-label"><span>0.8B · Q5_K_M</span></span></span><span class="badge-pill mono">554 MB</span></div><p class="card-text" data-i18n="dl.s08.q5.desc">Balanced speed and Persian quality.</p><div class="file-item"><span class="file-name">Salist-Pocket-0.8B-Q5_K_M.gguf</span><span class="file-size">5-bit</span></div><button type="button" class="solid-button" data-variant="s08_q5_k_m"><svg><use href="#i-download"/></svg><span>Download 0.8B Q5_K_M</span></button></div>
+        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-cpu"/></svg></span><span class="field-label"><span>0.8B · Q6_K</span></span></span><span class="badge-pill mono">601 MB</span></div><p class="card-text" data-i18n="dl.s08.q6.desc">Recommended desktop default.</p><div class="file-item"><span class="file-name">Salist-Pocket-0.8B-Q6_K.gguf</span><span class="file-size">6-bit</span></div><button type="button" class="solid-button" data-variant="s08_q6_k"><svg><use href="#i-download"/></svg><span>Download 0.8B Q6_K</span></button></div>
+        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-eye"/></svg></span><span class="field-label"><span>0.8B · Q8_0</span></span></span><span class="badge-pill mono">774 MB</span></div><p class="card-text" data-i18n="dl.s08.q8.desc">Closest to full precision; best for RAG and search.</p><div class="file-item"><span class="file-name">Salist-Pocket-0.8B-Q8_0.gguf</span><span class="file-size">8-bit</span></div><button type="button" class="solid-button" data-variant="s08_q8_0"><svg><use href="#i-download"/></svg><span>Download 0.8B Q8_0</span></button></div>
+        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-box"/></svg></span><span class="field-label"><span>0.8B · BF16</span></span></span><span class="badge-pill mono">1.41 GB</span></div><p class="card-text" data-i18n="dl.s08.bf16.desc">Unquantized reference weights for evaluation and fine-tuning.</p><div class="file-item"><span class="file-name">Salist-Pocket-0.8B-BF16.gguf</span><span class="file-size">16-bit</span></div><button type="button" class="solid-button" data-variant="s08_bf16"><svg><use href="#i-download"/></svg><span>Download 0.8B BF16</span></button></div>
+        <div class="solid-card dl-card reveal flip"><div class="card-header-row"><span class="card-top"><span class="icon-tile"><svg><use href="#i-eye"/></svg></span><span class="field-label"><span>0.8B · Vision</span></span></span><span class="badge-pill mono">196 MB</span></div><p class="card-text" data-i18n="dl.s08.mm.desc">Shared 12-layer ViT vision projector for GGUF image input.</p><div class="file-item"><span class="file-name">Salist-Pocket-0.8B-mmproj-f16.gguf</span><span class="file-size">f16</span></div><button type="button" class="solid-button" data-variant="s08_mmproj"><svg><use href="#i-download"/></svg><span>Download mmproj-f16</span></button></div>
+      </div>
+    </section>
+
+    <!-- ================= USAGE ================= -->
+    <section class="section" id="usage">
+      <span class="section-num" data-parallax="-0.12" aria-hidden="true">05</span>
+      <div class="section-head reveal from-left">
+        <h2 data-split data-i18n="usage.title">Get started</h2>
+        <p class="body-text" data-i18n="usage.desc">Download a build, point any GGUF runtime at it, and run grounded search offline.</p>
+      </div>
+      <div class="tab-bar-wrap reveal">
+        <div class="lg-tab-bar usage-tabs" role="tablist" style="--lg-index: 0;">
+          <button type="button" role="tab" class="lg-tab active" data-tab="cli" data-selected="" aria-selected="true"><span data-i18n="utab.cli">CLI</span></button>
+          <button type="button" role="tab" class="lg-tab" data-tab="server" aria-selected="false"><span data-i18n="utab.server">Server</span></button>
+          <button type="button" role="tab" class="lg-tab" data-tab="python" aria-selected="false"><span data-i18n="utab.python">Python</span></button>
+          <span class="lg-tab-lens" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="tab-content active usage-panel" data-content="cli">
+        <div class="code-block reveal">
+          <button type="button" class="solid-button solid-button-icon copy-btn" data-i18n-aria="copy" aria-label="Copy"><svg><use href="#i-copy"/></svg></button>
+          <pre><code>llama-cli -m Salist-Pocket-0.8B-Q8_0.gguf \
+  -p "Write a short grounded summary in Persian." -n 256</code></pre>
+        </div>
+      </div>
+      <div class="tab-content usage-panel" data-content="server">
+        <div class="code-block reveal">
+          <button type="button" class="solid-button solid-button-icon copy-btn" data-i18n-aria="copy" aria-label="Copy"><svg><use href="#i-copy"/></svg></button>
+          <pre><code>llama-server -m Salist-Pocket-0.8B-Q8_0.gguf \
+  --port 8080 --ctx-size 8192 --jinja</code></pre>
+        </div>
+        <p class="foot-note" data-i18n-html="usage.servernote">Then open <code>http://localhost:8080</code> in your browser.</p>
+      </div>
+      <div class="tab-content usage-panel" data-content="python">
+        <div class="code-block reveal">
+          <button type="button" class="solid-button solid-button-icon copy-btn" data-i18n-aria="copy" aria-label="Copy"><svg><use href="#i-copy"/></svg></button>
+          <pre><code>from llama_cpp import Llama
+
+llm = Llama(model_path="Salist-Pocket-0.8B-Q8_0.gguf", n_ctx=8192)
+out = llm("User: Hello\nAssistant:", max_tokens=128)
+print(out["choices"][0]["text"])</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <span class="section-num" data-parallax="-0.12" aria-hidden="true">06</span>
+      <div class="section-head reveal from-left"><h2 data-split data-i18n="faq.title">FAQ</h2></div>
+      <div class="faq-grid">
+        <details class="faq-item reveal"><summary><span class="icon-tile sm"><svg><use href="#i-nodes"/></svg></span><span class="q" data-i18n="p08.f1.q">When should I pick 0.8B instead of 2B?</span><span class="faq-plus">+</span></summary><p data-i18n="p08.f1.a">Pick 0.8B for search, RAG, grounded 6K summarization with [1][2] citations, low-memory devices, and fast tool calling. Pick Salist Pocket 2B for general-purpose multimodal chat and native Android LiteRT-LM.</p></details>
+        <details class="faq-item reveal"><summary><span class="icon-tile sm"><svg><use href="#i-sliders"/></svg></span><span class="q" data-i18n="p08.f2.q">Which quant is best for RAG?</span><span class="faq-plus">+</span></summary><p data-i18n="p08.f2.a">Q8_0 (774 MB) delivers the highest fidelity for grounded citations and search. Q6_K (601 MB) is a great desktop default, and Q4_K_M (510 MB) is best for phones.</p></details>
+        <details class="faq-item reveal"><summary><span class="icon-tile sm"><svg><use href="#i-eye"/></svg></span><span class="q" data-i18n="p08.f3.q">Does it support Vision?</span><span class="faq-plus">+</span></summary><p data-i18n="p08.f3.a">Yes. Load Salist-Pocket-0.8B-mmproj-f16.gguf (196 MB) alongside any 0.8B GGUF in llama.cpp or LM Studio.</p></details>
+        <details class="faq-item reveal"><summary><span class="icon-tile sm"><svg><use href="#i-terminal"/></svg></span><span class="q" data-i18n="p08.f4.q">How do I enable tool calling and Micro-Think?</span><span class="faq-plus">+</span></summary><p data-i18n="p08.f4.a">Pass --jinja to llama-server so the native tool template and Direct/Micro-Think toggle work properly.</p></details>
+      </div>
+    </section>
+
+    <!-- ================= LICENSE ================= -->
+    <section class="section" id="license">
+      <details class="faq-item reveal" id="licenseDetails">
+        <summary><span class="icon-tile sm"><svg><use href="#i-lock"/></svg></span><span class="q" data-i18n="lic.title">License — PolyForm Strict 1.0.0 (Personal Use Only)</span><span class="faq-plus">+</span></summary>
+        <p data-i18n-html="lic.body">Released under the <a href="https://polyformproject.org/licenses/strict/1.0.0" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">PolyForm Strict License 1.0.0</a>. Permitted solely for personal, non-commercial use. Modification, derivative works, commercial use, and redistribution are strictly prohibited. All rights reserved by Salist Labs.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer reveal">
+    <div class="footer-brand">
+      <img class="salist-wm salist-wm-dark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJwAAAAsCAYAAACQctE4AAAMa0lEQVR42u2ce4xcVR3HP+femW2Z3UrLa5dHEZBXKQWrRcAaUUFEIsFXAI0ikVcI8vDRihoiEqOwmkoQgokRX4DKIyIgQqkaIyIaMBCESsr70Vpal7bM7nZ3Zu71j/M7md8c7uzs3LmXnSVzkpOdnce953zP9/ze55pyeZRey7wZIAZ2BPqB9T1IbCv0IMi8BUAEnA+sBAaAO4ELgLJ8Jx4YKJlyeSweuLG0ZPjWR3Zfcd/NNZgPFGOYU4CJp0bL5z7TP1Ayo+WxuEe4XktqIVAD3gVco97/nEi5rwvmVW4mAGpUGd46OHTCa/P3plKYx06vboOon4jKKuDLcFkIK6tvpt3Ya9mqUoDFolIrQFVIuFw+ixp+sI3tw8t2i3a+5OzKwhWnRc/PnztJPBZFQTz5ZhX/vZZ9qwj5AvkbAsVEFRPXTGVOECx7eWPw5PD1weDW0QATBEFkTI9wvdaupNMt0Q6rGRObahS/0t8f3bD0kGh8TiEijmMws8FuC8VECHqEmz2tz4SB2TRvoHjPoQcFk8W+PghNFETFWTD2mpgM0XS51HMaZt5r2zAJG5Y/92L17h/fFESmVMOUioXYbJ7oXuntpO/xwIHAH4G13mc9wnVTK584VgOYXB+cz3aKr5h9okcHF5rDN47HsD4g3mMCYLTcdR6qkf4T4Ax5bww4Bfi98tSTf9wL/GYtsKgCnwV+oYAPgQfEUw18T3WW2fyRSLUn5fUkMBd4CDiilZTrSbgZbgMDJUNslylWa9Xlwd6SDDQQ7ztWNtyMq1SjWB+r/7NuUZP7dtLiVgB2rFrLYzGjQBkzyqix2inVPbPE1Z+3u7YmlUnwyoNW18yTcKHyZOI3chEzvk+oCJ3XuIOE65tp3i+QXs1xfA5Lt6knmmz4VqaCyYNwbjc4+6UIDAGjwAiwuyxi1uD8V93TAIMiweMO5rEZ2O6Rr5aTdN5FbCGAjdSDx3ELnN1Ch4JzFuTfBmxV999BxueI99YE6VYC9moy3gB4FSgXctypHwQ+JYby3tgE9pfEfQ4y3HkO9KOAx+X9hcC/BKg4hapxv3lFjP3bgDtEimRJOofX2cAVsjkLMo/jgS1NSKdNlKPFSfkAsGeH2Nbk/ncCp8p9+oA1wFL53HimmLvfInEkkjZTAXgWeF8hB7Ltik1cn+J93i+ADuQk9ueq10VgQQbE3kf6p4GHga8B92XoabprXATspN5fJgS6TXm+PtnmAauAs3LAckc1vn7g7bJ5W2mE0hSfLwJ2LWRItlhE+mpgibLdnAdTkQlkGVdyu2cceFFNfD3wvJBlUtlhaZ0dgHfK3C4BrsxY0m1XNpJTj/OmGNMCJXViGUeQgd1alY37d0/al+X9uIWDEE2hLcaBahaEM8rjvV3IVlHuckUBGObkGa8U9Reoya0EbgHmdHjtmkeuK+Q+382QdMbrQZPrOvPheiHbpKg8ZxOHHY6jADwGXKukuGlDW0z1nX4gzGLxQ9kZ5wNHKrKhbIC12PTHq6KSCiltK7xYzwbgV9gIt1ZzBrhV1NIZYszSxv0i2SBLZS6RWtQq8B3gL2Lf5eVImASca8BHgZMF5z6PsOtEsocpsJwE7heybVHe7zZsVuFk6jnTgphOulXEyUrCMgAeBF4sZABKTRblPKU+3SReAy4GbpABIcZwXmEFDWIA/Fl62rYIWzT5GSXpHBGuEoeo1kYIIwsH6WIPZ7cJzhOcJzMie6QIc544fA7nQ4F/ehrgceDdU1xznAzUmxvYIuAgb/FD4ELg52q3TLuqoE0pUGuys0JvF7e7wGvFA3xJbLdISZojRILem6OU83HeVRwK4+F8kahZ02HIKUiIm7r3x33yJJge463WKshowffwQiKhGPE3eYFTHSDMotdaLLT7PM213TxC8U4f8eYYA59sU1V3IsEBDhZbKFZqdoNs6lBpnLR4NgseR4rMponKNi16DMRZSZukKPw26rVSs/UQSE2R6UeeTWJEpRZylm6a0EPKm3WYjohkyRvn2OvT+c7rvl/IcDDGixPtiY1ObxIbr5bBZDuREAHpc5Qh8ISSKu468yVcUM5ZyjntsM5Tmy7qv5eo/bQ4v1Hpxo5VqhvkWmzWOVAAzQeuVh5MJ6oz9kR6u0Rz6qKWolfk74YE9flG5oUBnsKm8HRuc0BwNh3g7JyQMO+JFDLYeYHsrgeA42RhC/LZadic5g/FXTcppGZV7MERtXunE+nXhvxi4ARsGqhEe1kCJ7EXzKBqd/ZkGZtiO4d6GioCPibe+FXAC9PE2eE7BrwsJhBt4DsjhNM7/nIhnA5LRMD7pXfSNovb/TPgRurB5FoLsu0rAdpPMPtr/xxBrgROV/FBh/Mx0tPYqZuAfwi+t3veeFepVDfgAPgr8E1lREfKzY46ABmxBY8BfirAHKniP83I9h4JNp5KPR/pDn2k6bUZJpzD8xmJDTo7rtYBzk5yDklg97fYlNn+6rpdRzgd87ocG4UveDGdOKX9FHl/q9jo/xrgvQmguHsuxlY87EY94OwWqJCyh10g5dwm+wHwLRW2iVLinITvsSI8DsshbprpxRwY38BWijxBPXcadthdGMJJKve8jv2U+naqfQ7wS3FaqtRzurqsJq3zQheR7jLgJGwZVtAhzqhrVETi3Ua9aiQzD7yQAxgBNmn+O+BEUYUHADu36dG56HoJWx4TKAlVBd4CfE/sM+fBVoXsS5Xz4si2Vb5/F7YYlGmOx6noo7Cpo6iLSHcX8AeRSsdisz2D05yXCxLvLAFlh0dRSLc/cCnwlSztuTwMaadeJ8UAvT2Day6XwOuh1EuSIrE7DhFp6qT15xXJnJrZgs3hPtTBGIborqarWFZLT8uBk7AJ+vlqU8fAmeJ0/S8rKRfkCIah8VEAJmUPgL9hqyS2KCI5Yn9Y7lmV3XoYjSU+gUi2h0TdBm32ovyd24Weq49zmALfSJyF02g86ORiqccoST+d4PSMEA5lwFY9o7bdHmHLcJ4Gfk3jeQlE3bq2hxcvc2r2DhqLQNPmbbs1XFJTnnQajAsiIR9McPYOniIUptsC6rWHZiYIl4eafixh0gs9ghkvbjUhkrGTwzRGHJRp7+RZFt9zXFjnvdfs6OEkjUF4sOm1Ic+Bm7WEc7vugASg1qr3tlI/ZeUkYT+2PDxOYbPqc5hnZu2xdeGm3sebY9yEnM/R+BjZqki3M5WNbaZLONNBrCqPXpQdNYQ9BeaXUq9T0u0lbGpH5zhjbLm525nONvPDLoH3mbNjqsAKbHFh1AXxOJMDvi6+eTSN1TCGxpNYDvtxbCozVs5LhC3SXC44xwm2uAkSJuMqSLulV4C3SZhlUE3EpXRWK8JVxF4zNJaFL5dQzX68vpau1sRei7GpsWuAYeo1YTNNtjgHfA8DfkO9ZN0JoxHgT8pB0e2aBAekH1uQuhJbLOrb4g0n752LPYh9Jm3QBQCHwOHAh7BnDNzuczG2e4F/q/cMcB3wBRqfeRFhiyVPBB4V1TtBvaxoRxrLjraLA7KE+nM0zAzj4cg2F/g49qxvpyp+B+Ad2DPEfTSesCtiU4kjXhzOef73S/D9JBoPTfVj870rsGk4JxUfBy4oJJBttTC+G20MZ8sVhCxfVIA7ieZyjasECJ1mK4naSBN6aLfSJa0B77TOJs/5QdbnbiFJXvg68jwLfJvmlSMBcC625H13j3TuSQK7qO8vA4b1YgxiT1Qtkd2fx+MY0u7sQBmnrjjgdHEY/N3nco37Yh9V737nP78jnsLVjz3D2dlt+kTaVMQq0FjH14qEkffaUD+XqmOKlwrZslwfd/1YzW+jinsmFa46cm6QOOidEi2IvDiejuttB2oFxcY1Esmv0flZzjy91WdkZ60hOeXiwLhQnIjLM5jPCDZZ7h7HoM/imgQCPq0cEDe+vimuX1Lzc4QrJRDyKHldzCnCEGKrcc4SU2WqlJbD+VFxqK4DPjLFtecAYSAvbhGyVWgsX+6Wvk2Ckl+VEMeaKcCIFRjD8v1rgf+IdzXde07Ib64SqXI1cI8y2t24qp76dfbN9+V+zgF5IUGSOtI8rDw+Fzt8LEEyVhKkRxZ9M7aA8xxxsFqRzSfdS2LLHYfNNz+lsI4UVqOmXB4timFe7cK4nAN7i9gUvoMznR2rJcy+1E89mRb3nBBJNaHIEYjJ4YgzIjGpZudSD6T+LJUXZGGNF1iNZdMv9tTPEwnXO0BUbSeHyJPaemzpOp6kbUcta+x2EKdGY/0asO7/7lMYyRUnJ3AAAAAASUVORK5CYII=" alt="Salist Labs">
+      <img class="salist-wm salist-wm-light" src="data:image/png;base64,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" alt="Salist Labs">
+      <span class="brand-subtitle">© 2026 Salist Labs. All rights reserved.</span>
+    </div>
+    <div class="footer-links">
+      <a href="2b.html">2B Page</a>
+      <a href="08b.html">0.8B (Search &amp; RAG)</a>
+      <a href="#license" onclick="var d=document.getElementById('licenseDetails');if(d)d.open=true;">License</a>
+      <a href="https://github.com/sl-HapY/salist-pocket" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://huggingface.co/sl-hapy/Salist-Pocket-2B" target="_blank" rel="noopener noreferrer">HF 2B</a>
+      <a href="https://huggingface.co/sl-hapy/Salist-Pocket-0.8B" target="_blank" rel="noopener noreferrer">HF 0.8B</a>
+      <a href="https://huggingface.co/datasets/sl-hapy/salist-persian-benchmarks" target="_blank" rel="noopener noreferrer">Benchmarks</a>
+      <a href="https://huggingface.co/spaces/sl-hapy/Salist-Pocket" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      <a href="https://daramet.com/salist" target="_blank" rel="noopener noreferrer" data-i18n="footer.donate">Donate</a>
+    </div>
+  </footer>
+</div>
+<button type="button" class="to-top" id="toTop" aria-label="Top"><svg viewBox="0 0 48 48"><circle class="tt-bg" cx="24" cy="24" r="22" fill="none"/><circle class="tt-fg" cx="24" cy="24" r="22" fill="none" pathLength="1"/></svg><svg class="tt-arrow" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+<div class="toast-container" id="toastContainer"></div>
+<script src="app.js"></script>
+</body>
+</html>

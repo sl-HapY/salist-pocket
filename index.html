@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body id="top">
+<body id="top" data-title-en="Salist Pocket — Salist Labs" data-title-fa="سالیست پاکت — سالیست لبز">
 <a class="skip" href="#overview" data-i18n="skip">Skip to content</a>
 <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 <div class="bg-grid" id="bgGrid" aria-hidden="true"></div>
@@ -74,8 +74,8 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Sections">
-        <a href="#overview" data-nav="overview"><span data-i18n="nav.overview">Highlights</span></a>
-        <a href="#mobile" data-nav="mobile"><span data-i18n="nav.mobile">On phone</span></a>
+        <a href="2b.html"><span data-i18n="nav.m2b">2B Model</span></a>
+        <a href="08b.html"><span data-i18n="nav.m08b">0.8B Model</span></a>
         <a href="#architecture" data-nav="architecture"><span data-i18n="nav.arch">Architecture</span></a>
         <a href="#benchmarks" data-nav="benchmarks"><span data-i18n="nav.bench">Benchmarks</span></a>
         <a href="#downloads" data-nav="downloads"><span data-i18n="nav.downloads">Downloads</span></a>
@@ -142,6 +142,29 @@
             <div class="msg assistant"><span class="msg-ic"><svg><use href="#i-bot"/></svg></span><span class="msg-txt"><span class="who" data-i18n="chat.name">Salist Pocket</span><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="chat.assistant">Your data stays on your device, it works without internet, and there are zero API fees.</span></span></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    
+    <!-- ================= MODEL SWITCHER ================= -->
+    <section class="section" id="models" style="padding-top: 16px; padding-bottom: 16px;">
+      <div class="model-hub-grid reveal">
+        <a href="2b.html" class="model-hub-card featured">
+          <div class="model-hub-top">
+            <span class="model-hub-title" data-i18n="hub.2b.t">Salist Pocket 2B</span>
+            <span class="badge-pill" data-i18n="hub.2b.badge">General · Multimodal</span>
+          </div>
+          <p class="model-hub-desc" data-i18n="hub.2b.d">General-purpose Persian assistant with 512×512 Vision, Thinking mode, Tool Calling, and native Android LiteRT-LM builds.</p>
+          <span class="model-hub-cta"><span data-i18n="hub.2b.btn">Open 2B Page</span><svg><use href="#i-arrow"/></svg></span>
+        </a>
+        <a href="08b.html" class="model-hub-card">
+          <div class="model-hub-top">
+            <span class="model-hub-title" data-i18n="hub.08b.t">Salist Pocket 0.8B</span>
+            <span class="badge-pill" data-i18n="hub.08b.badge">Search &amp; RAG</span>
+          </div>
+          <p class="model-hub-desc" data-i18n="hub.08b.d">Ultra-light specialist model for grounded search, 6K document summarization with [1][2] citations, 100% anti-hallucination refusal, and Micro-Think.</p>
+          <span class="model-hub-cta"><span data-i18n="hub.08b.btn">Open 0.8B Page</span><svg><use href="#i-arrow"/></svg></span>
+        </a>
       </div>
     </section>
 
@@ -436,7 +459,7 @@ This 3:1 hybrid ratio gives you the speed and low RAM footprint of a recurrent m
       <span class="section-num" data-parallax="-0.12" aria-hidden="true">04</span>
       <div class="section-head reveal from-left">
         <h2 data-split data-i18n="bench.title">Benchmarks (v2.0)</h2>
-        <p class="body-text" data-i18n="bench.desc">Evaluated locally on our open, anti-cheat 770-prompt Persian suite (7 categories × 110 prompts) with enable_thinking=False across 10 models.</p>
+        <p class="body-text" data-i18n="bench.desc">Evaluated locally on our open, anti-cheat 770-prompt Persian suite (7 categories × 110 prompts) with enable_thinking=False across 11 models (including Qwen3.5-0.8B-Persian-Agent).</p>
       </div>
       <div class="tab-bar-wrap reveal">
         <div class="lg-tab-bar bench-tabs" role="tablist" aria-label="Benchmark category" style="--lg-index: 0;">
@@ -482,7 +505,7 @@ This 3:1 hybrid ratio gives you the speed and low RAM footprint of a recurrent m
           <div class="radar-legend" id="radarLegend"></div>
         </div>
       </div>
-      <p class="foot-note reveal" data-i18n="bench.src">Core 9-model scores match summary (1).csv verbatim (including coding). Salist Pocket 0.8B was evaluated on the same 770 prompts using the fixed eval.py loop regex.</p>
+      <p class="foot-note reveal" data-i18n="bench.src">Core 9-model scores match summary (1).csv verbatim (including coding). Salist Pocket 0.8B and Qwen3.5-0.8B-Persian-Agent were evaluated on the same 770 prompts using the fixed eval.py loop regex.</p>
     </section>
 
     <!-- ================= DOWNLOADS ================= -->
@@ -639,6 +662,8 @@ print(out["choices"][0]["text"])</code></pre>
       <span class="brand-subtitle">© 2026 Salist Labs. All rights reserved.</span>
     </div>
     <div class="footer-links">
+      <a href="2b.html">2B Page</a>
+      <a href="08b.html">0.8B (Search &amp; RAG)</a>
       <a href="#license" onclick="var d=document.getElementById('licenseDetails');if(d)d.open=true;">License</a>
       <a href="https://github.com/sl-HapY/salist-pocket" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://huggingface.co/sl-hapy/Salist-Pocket-2B" target="_blank" rel="noopener noreferrer">HF 2B</a>
