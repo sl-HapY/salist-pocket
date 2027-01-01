@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body id="top" data-title-en="Salist Labs — On-device Persian AI" data-title-fa="سالیست لبز — هوش مصنوعی فارسی">
 <a class="skip" href="#overview" data-i18n="skip">Skip to content</a>
@@ -110,10 +110,9 @@
         <p class="hero-sub hero-claim" data-i18n="br.sub">Persian AI models — fast, private, and on-device.</p>
         <p class="body-text" data-i18n="br.desc">We build compact, bilingual Persian language models designed to run privately on your phone and computer—no cloud servers, no subscriptions, and zero API fees.</p>
         <div class="main-actions-row">
-          <a href="#models" class="solid-button hero-btn solid-button-primary magnetic"><svg><use href="#i-nodes"/></svg><span data-i18n="br.cta.models">Explore Models</span></a>
-          <a href="https://t.me/salistai" target="_blank" rel="noopener noreferrer" class="solid-button hero-btn magnetic"><svg><use href="#i-chat"/></svg><span data-i18n="br.cta.tg">Telegram</span></a>
-          <a href="https://github.com/sl-HapY/salist-pocket" target="_blank" rel="noopener noreferrer" class="solid-button hero-btn magnetic"><svg><use href="#i-terminal"/></svg><span>GitHub</span></a>
-          <a href="https://daramet.com/salist" target="_blank" rel="noopener noreferrer" class="solid-button hero-btn magnetic"><svg><use href="#i-heart"/></svg><span data-i18n="btn.donate">Donate</span></a>
+          <a href="2b.html" class="solid-button hero-btn solid-button-primary magnetic"><svg><use href="#i-nodes"/></svg><span data-i18n="br.cta.2b">Salist Pocket 2B</span></a>
+          <a href="08b.html" class="solid-button hero-btn solid-button-primary magnetic"><svg><use href="#i-globe"/></svg><span data-i18n="br.cta.08b">0.8B · Search &amp; RAG</span></a>
+          <a href="https://huggingface.co/sl-hapy" target="_blank" rel="noopener noreferrer" class="solid-button hero-btn magnetic"><svg><use href="#i-box"/></svg><span>Hugging Face</span></a>
         </div>
       </div>
 
@@ -129,9 +128,9 @@
           <circle class="o-node o-solid" cx="300" cy="100" r="4"/>
         </svg>
         <div class="solid-card chat-card" style="text-align:center; padding: 36px 28px; align-items: center; justify-content: center; gap: 14px;">
-          <span class="badge-pill">On-device · Persian-First</span>
+          <span class="badge-pill" data-i18n="br.card.badge">On-device · Persian-First</span>
           <div style="font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.03em;">Salist Labs</div>
-          <p class="card-text" style="max-width: 320px; margin: 0;">Private local intelligence for phones, laptops, and offline search stacks.</p>
+          <p class="card-text" style="max-width: 320px; margin: 0;" data-i18n="br.card.desc">Private local intelligence for phones, laptops, and offline search stacks.</p>
           <div class="cap-strip" style="justify-content:center; margin-top: 6px;">
             <span class="cap-tag">LiteRT-LM</span>
             <span class="cap-tag">GGUF</span>
@@ -156,7 +155,7 @@
             <span class="badge-pill" data-i18n="hub.2b.badge">General · Multimodal</span>
           </div>
           <p class="model-hub-desc" data-i18n="hub.2b.d">General-purpose Persian assistant with 512×512 Vision, Thinking mode, Tool Calling, and native Android LiteRT-LM builds.</p>
-          <span class="model-hub-cta"><span data-i18n="hub.2b.btn">Open 2B Page</span><svg><use href="#i-arrow"/></svg></span>
+          <span class="solid-button solid-button-primary model-hub-btn"><span data-i18n="hub.2b.btn">Open 2B Page</span><svg><use href="#i-arrow"/></svg></span>
         </a>
         <a href="08b.html" class="model-hub-card">
           <div class="model-hub-top">
@@ -164,7 +163,7 @@
             <span class="badge-pill" data-i18n="hub.08b.badge">Search &amp; RAG</span>
           </div>
           <p class="model-hub-desc" data-i18n="hub.08b.d">Ultra-light specialist model for grounded search, 6K document summarization with [1][2] citations, 100% anti-hallucination refusal, and Micro-Think.</p>
-          <span class="model-hub-cta"><span data-i18n="hub.08b.btn">Open 0.8B Page</span><svg><use href="#i-arrow"/></svg></span>
+          <span class="solid-button solid-button-primary model-hub-btn"><span data-i18n="hub.08b.btn">Open 0.8B Page</span><svg><use href="#i-arrow"/></svg></span>
         </a>
       </div>
     </section>
@@ -217,6 +216,6 @@
 </div>
 <button type="button" class="to-top" id="toTop" aria-label="Top"><svg viewBox="0 0 48 48"><circle class="tt-bg" cx="24" cy="24" r="22" fill="none"/><circle class="tt-fg" cx="24" cy="24" r="22" fill="none" pathLength="1"/></svg><svg class="tt-arrow" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
 <div class="toast-container" id="toastContainer"></div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

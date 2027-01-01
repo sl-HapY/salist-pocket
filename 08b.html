@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body id="top" data-title-en="Salist Pocket 0.8B (Search & RAG) — Salist Labs" data-title-fa="سالیست پاکت ۰.۸B (سرچ و RAG) — سالیست لبز">
 <a class="skip" href="#overview" data-i18n="skip">Skip to content</a>
@@ -76,7 +76,8 @@
       <nav class="nav-links" id="navLinks" aria-label="Sections">
         <a href="2b.html"><span data-i18n="nav.m2b">2B Model</span></a>
         <a href="08b.html" aria-current="page"><span data-i18n="nav.m08b">0.8B Model</span></a>
-        <a href="#architecture" data-nav="architecture"><span data-i18n="nav.arch">Architecture</span></a>
+        <a href="#overview" data-nav="overview"><span data-i18n="nav.overview">Highlights</span></a>
+        <a href="#rag-benchmarks" data-nav="rag-benchmarks"><span data-i18n="nav.ragb">Search &amp; RAG</span></a>
         <a href="#benchmarks" data-nav="benchmarks"><span data-i18n="nav.bench">Benchmarks</span></a>
         <a href="#downloads" data-nav="downloads"><span data-i18n="nav.downloads">Downloads</span></a>
         <a href="#usage" data-nav="usage"><span data-i18n="nav.usage">Get started</span></a>
@@ -100,7 +101,7 @@
   </header>
 
   <main>
-    <div class="wordmark" id="wordmark">
+    <div class="wordmark wordmark-brand" id="wordmark">
       <span class="wm-word" aria-hidden="true"><span data-i18n="p08.wm">RAG</span></span>
       <p class="wm-sub"><i aria-hidden="true"></i><span data-i18n="p08.wm.sub">Specialized Persian Search, RAG &amp; Summarization Model</span><i aria-hidden="true"></i></p>
     </div>
@@ -140,8 +141,8 @@
         <div class="solid-card chat-card">
           <div class="chat-head"><span class="badge-pill">Search &amp; RAG · 0.8B</span></div>
           <div class="chat-body">
-            <div class="msg user"><span class="msg-ic"><svg><use href="#i-user"/></svg></span><span class="msg-txt"><span class="who">You</span><span>Summarize the retrieved docs with citations.</span></span></div>
-            <div class="msg assistant"><span class="msg-ic"><svg><use href="#i-bot"/></svg></span><span class="msg-txt"><span class="who">Salist Pocket 0.8B</span><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span>According to source [1], the release targets offline search. Source [2] confirms 100% refusal when evidence is absent.</span></span></div>
+            <div class="msg user"><span class="msg-ic"><svg><use href="#i-user"/></svg></span><span class="msg-txt"><span class="who" data-i18n="chat.you">You</span><span data-i18n="p08.chat.q">Summarize the retrieved docs with citations.</span></span></div>
+            <div class="msg assistant"><span class="msg-ic"><svg><use href="#i-bot"/></svg></span><span class="msg-txt"><span class="who">Salist Pocket 0.8B</span><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="p08.chat.a">According to source [1], the release targets offline search. Source [2] confirms 100% refusal when evidence is absent.</span></span></div>
           </div>
         </div>
       </div>
@@ -422,6 +423,6 @@ print(out["choices"][0]["text"])</code></pre>
 </div>
 <button type="button" class="to-top" id="toTop" aria-label="Top"><svg viewBox="0 0 48 48"><circle class="tt-bg" cx="24" cy="24" r="22" fill="none"/><circle class="tt-fg" cx="24" cy="24" r="22" fill="none" pathLength="1"/></svg><svg class="tt-arrow" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
 <div class="toast-container" id="toastContainer"></div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

@@ -1133,3 +1133,81 @@ html[dir="rtl"] .model-hub-cta svg {
     font-size: clamp(2.3rem, 16vw, 4.8rem);
   }
 }
+
+/* === Overflow Guard & Model Hub Button === */
+html, body, .app-container, main {
+  overflow-x: clip;
+  max-width: 100%;
+}
+.model-hub-card {
+  border: 1.5px solid var(--border-strong);
+  padding: 24px 26px;
+}
+.model-hub-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 8px;
+}
+.model-hub-btn svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(-90deg);
+}
+html[dir="rtl"] .model-hub-btn svg {
+  transform: rotate(90deg);
+}
+.wordmark.wordmark-brand {
+  font-size: clamp(2.8rem, 12.5vw, 10.5rem);
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+@media (max-width: 900px) {
+  .wordmark.wordmark-brand {
+    font-size: clamp(2.5rem, 13.5vw, 6.8rem);
+  }
+}
+@media (max-width: 600px) {
+  .wordmark.wordmark-brand {
+    font-size: clamp(2.1rem, 14vw, 4.4rem);
+  }
+  .solid-card {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .table-wrap, .rag-table-card {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-inner {
+    max-width: 100%;
+    overflow: hidden;
+  }
+}
+
+/* === Fix Wordmark Visibility & Clipping Across All Browsers === */
+.wordmark .wm-word {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: var(--fg-primary) !important;
+  color: var(--fg-primary) !important;
+  animation: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  padding: 0 0.08em 0.06em;
+}
+.wordmark .wm-word > span {
+  opacity: 1 !important;
+  animation: none !important;
+  translate: 0 0 !important;
+  color: var(--fg-primary) !important;
+  -webkit-text-fill-color: var(--fg-primary) !important;
+}
+/* Ensure section headers never create horizontal overflow during reveal */
+.section-head.reveal.from-left,
+.hero-copy.reveal.from-left,
+.hero-visual.reveal.from-right {
+  max-width: 100%;
+  box-sizing: border-box;
+}
